@@ -1897,23 +1897,25 @@ const IMAGERY = (() => {
   function pump() {
     while (inflight < MAXQ && queue.length) {
       queue.sort((a, b) => b.pri - a.pri);
-      const j = queue.shift(); inflight++; stat.loading = inflight + queue.length;
+      const j = queue.shift(); inflight++; countLoading();
       const ctl = typeof AbortController !== "undefined" ? new AbortController() : null, to = setTimeout(() => ctl && ctl.abort(), 25000);
       fetch(j.url, { mode: "cors", signal: ctl ? ctl.signal : undefined }).then(r => {
         if (r.status === 404 || r.status === 400 || r.status === 204) return null;        // no data for that day
         if (!r.ok) throw new Error("http " + r.status);
         return r.blob().then(b => createImageBitmap(b));
       }).then(img => { stat.ok++; if (!img) stat.empty++; j.done(img); }, err => { stat.fail++; stat.lastErr = (String(err && err.message || err) + " " + j.url.split("?")[0].slice(-60)).slice(0, 140); if (!stat.ok && stat.fail >= 6) stat.blocked = true; j.done(null, true); })
-        .finally(() => { clearTimeout(to); inflight--; stat.loading = inflight + queue.length; pump(); });
+        .finally(() => { clearTimeout(to); inflight--; countLoading(); pump(); });
     }
   }
   const load = (u, pri) => new Promise(res => { queue.push({ url: u, pri, done: (img, err) => res({ img, err }) }); pump(); });
   /* The Planetary Computer throttles anonymous bursts, and its "slow down" replies carry no CORS header, so they look like
      network errors: its tiles go through their own queue, two at a time, retried with growing pauses. */
   const pq = []; let pIn = 0;
+  // tiles still to come, from both queues (in flight and waiting)
+  function countLoading() { stat.loading = inflight + queue.length + pIn + pq.length; }
   function ppump() {
     while (pIn < 2 && pq.length) {
-      pq.sort((a, b) => b.pri - a.pri); const j = pq.shift(); pIn++; stat.loading++;
+      pq.sort((a, b) => b.pri - a.pri); const j = pq.shift(); pIn++; countLoading();
       (async () => {
         let img = null, ok = false;
         for (let k = 0; k < 4 && !ok; k++) {
@@ -1924,7 +1926,7 @@ const IMAGERY = (() => {
         }
         if (ok) stat.ok++; else stat.fail++;
         j.done(img);
-      })().finally(() => { pIn--; stat.loading--; ppump(); });
+      })().finally(() => { pIn--; countLoading(); ppump(); });
     }
   }
   // the Planetary Computer is throttling this browser: searches failing, or tiles needing retries
@@ -1932,7 +1934,7 @@ const IMAGERY = (() => {
   // a dependency every strip carries: bumped once when throttling starts, so strips redraw with the NASA fallbacks underneath
   const slowDep = { ver: 0, done: true, on: false };
   const noteSlow = () => { if (!slowDep.on && pcSlow()) { slowDep.on = true; slowDep.ver++; stat.ver++; } };
-  const pload = (u, pri) => new Promise(res => { pq.push({ url: u, pri, done: img => res({ img }) }); ppump(); });
+  const pload = (u, pri) => new Promise(res => { pq.push({ url: u, pri, done: img => res({ img }) }); countLoading(); ppump(); });
   let scratch = null;
   function pixels(img) {
     if (!scratch) { scratch = document.createElement("canvas"); scratch.width = scratch.height = 256; }
