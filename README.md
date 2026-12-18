@@ -1,10 +1,14 @@
 # Orbit Planner
 
-Pick an orbit for a satellite mission from plain-language requirements, then check it: 3D orbit view, the view from the satellite (with real 2026 NASA imagery), passes over a place, power and eclipses, downlink budget, and a Lab with precise propagation, manoeuvres, attitude, coverage grids, collision screening and orbit determination.
+Pick an orbit for a satellite mission from plain-language requirements, then check it: 3D orbit view, the view from the satellite (with real, recent satellite imagery and radar), passes over a place, power and eclipses, downlink budget, and a Lab with precise propagation, manoeuvres, attitude, coverage grids, collision screening and orbit determination.
 
 Open `index.html` (served over HTTPS, e.g. GitHub Pages). Everything runs in the browser; no build step.
 
-- Earth imagery: NASA Blue Marble and Black Marble (NASA Earth Observatory); live imagery from NASA GIBS (HLS, VIIRS).
+Live at https://orbit-planner.github.io
+
+- Earth imagery: NASA Blue Marble and Black Marble (NASA Earth Observatory); live imagery from NASA GIBS (HLS, VIIRS) and the EOX Sentinel-2 cloudless mosaic (CC BY-NC-SA 4.0).
+- Sentinel-2 (10 m) and Sentinel-1 radar (10 m): ESA Copernicus, via Microsoft Planetary Computer. ALOS-2 PALSAR-2 mosaic: JAXA. NISAR and Sentinel-1 OPERA: NASA / NASA-ISRO, via NASA Earthdata.
+- Aerial photos where the national survey publishes them: swisstopo, basemap.at, PDOK (Netherlands), IGN France, IGN Spain (PNOA), GSI Japan, NSW Spatial Services, USDA NAIP.
 - Satellite models: NASA 3D Resources.
 - SGP4: satellite.js (MIT), see LICENSE-satellite.js.md.
 
