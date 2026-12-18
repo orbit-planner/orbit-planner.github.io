@@ -161,6 +161,7 @@ input[type=range]{width:100%;accent-color:var(--co);height:30px;margin:0}
 .hud{position:absolute;background:#0c1118e6;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;backdrop-filter:blur(6px)}
 .hud h3{font-size:15px;font-weight:600;margin-bottom:6px}
 #hudL{left:12px;top:12px;width:250px}
+#hudL{max-height:calc(100% - 24px - min(210px,18vw) - 14px);overflow-y:auto}
 #hudL select{width:100%;min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--p2);padding:4px 8px;margin-bottom:8px;font-size:14px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0}
 .kv dt{color:var(--mute)}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
@@ -187,6 +188,7 @@ input[type=range]{width:100%;accent-color:var(--co);height:30px;margin:0}
         <h3>Spacecraft</h3>
         <select id="famSel" aria-label="Orbit to show"></select>
         <dl class="kv" id="state"></dl>
+        <div id="fleetHud"></div>
       </div>
       <div class="hud" id="hudR">
         <h3>Camera</h3>
@@ -227,6 +229,34 @@ input[type=range]{width:100%;accent-color:var(--co);height:30px;margin:0}
 #ovScale i{display:block;height:6px;border:2px solid #fff;border-top:0}
 .dir{position:absolute;left:50%;top:56px;transform:translateX(-50%);font-size:12px;color:#ddd;background:#0007;padding:3px 10px;border-radius:99px}
 [hidden]{display:none!important}
+#llBox input{min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;padding:4px 8px;font-size:15px;width:100%}
+.zoomc{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:grid;gap:6px;z-index:3}
+.zoomc button{width:42px;height:42px;border-radius:10px;border:1px solid #ffffff40;background:#0a0d13cc;color:#fff;font-size:20px;font-weight:600;cursor:pointer;backdrop-filter:blur(4px)}
+.zoomc button#zFull{font-size:13px}.zoomc button.hot{border-color:var(--te);color:var(--te)}
+#ztxt{font-size:11px;color:#cfd7e2;text-align:right;max-width:260px}
+#sensor.pan{cursor:grab}#sensor.pan:active{cursor:grabbing}
+#swipe{position:absolute;top:0;bottom:0;left:50%;width:44px;margin-left:-22px;cursor:ew-resize;z-index:2;touch-action:none}
+#swipe i{position:absolute;left:21px;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 6px #000}
+#swipe b{position:absolute;left:4px;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:#fff;color:#0a0d13;display:grid;place-items:center;font-size:18px;box-shadow:0 2px 8px #0008}
+#swipe span{position:absolute;top:96px;font-size:12px;font-weight:600;color:#fff;background:#0009;padding:3px 8px;border-radius:6px;white-space:nowrap}
+#swipe .swl{right:30px}#swipe .swr{left:30px}
+#swipe:focus-visible b{outline:3px solid var(--te)}
+.fl{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--p2)}
+.fl summary{cursor:pointer;padding:9px 10px;display:flex;align-items:center;gap:8px;list-style:none;font-weight:600;font-size:14px}
+.fl summary::-webkit-details-marker{display:none}
+.fl summary small{font-weight:400;color:var(--mute);font-size:12px;margin-left:auto;text-align:right}
+.fl .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.fl .fb{padding:0 10px 10px;font-size:13px}.fl .fb dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0 8px}.fl .fb dt{color:var(--mute)}.fl .fb dd{margin:0}
+.nxt{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;font-variant-numeric:tabular-nums}.nxt th{text-align:left;color:var(--mute);font-weight:600;padding:4px 4px;border-bottom:1px solid var(--line)}.nxt td{padding:4px;border-bottom:1px solid #1f2733;vertical-align:top}
+.nxt button{min-height:26px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);background:var(--p1);font-size:11px;color:inherit}
+#fleetHud .chips{margin-top:4px}#fleetHud .chip{font-size:12px;min-height:30px;padding:3px 10px}
+.gifc summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}.gifc summary::-webkit-details-marker{display:none}.gifc summary::before{content:"▸ ";color:var(--te)}.gifc[open] summary::before{content:"▾ "}
+.gifs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:10px}
+.gifs figure{margin:0;background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start}
+.gifs img{width:100%;aspect-ratio:740/390;border-radius:8px;display:block;background:#06080c}
+.gifs figcaption{font-size:13px;line-height:1.4}.gifs figcaption b{display:block;font-size:14px}.gifs figcaption span{color:var(--mute)}.gifs figcaption em{display:block;font-style:normal;color:var(--dim);font-size:11px;margin-top:2px}
+.swx{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:var(--p2);border-radius:12px;padding:10px 14px;font-size:13px}.swx b{font-family:var(--hd);font-size:17px}
+
 .night{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:#cfd7e2;font-size:15px;pointer-events:none}
 #vside{background:var(--p1);border-left:1px solid var(--line);padding:18px 18px 30px}
 #vside h2{font-size:22px;font-weight:500;margin-bottom:4px}
@@ -250,8 +280,10 @@ input[type=range]{width:100%;accent-color:var(--co);height:30px;margin:0}
     <span class="ov" id="ovMode"></span><span class="ov" id="ovSim">Simulated scene</span>
     <span class="dir">↑ direction of flight</span>
     <span class="ov" id="ovWhere"></span>
-    <div class="ov" id="ovScale"><i id="sbar"></i><span id="stxt"></span></div>
+    <div class="ov" id="ovScale"><i id="sbar"></i><span id="stxt"></span><span id="ztxt"></span></div>
     <div class="night" id="night"></div>
+    <div id="swipe" hidden role="slider" tabindex="0" aria-label="Divider between optical and radar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i><b>⇆</b><span class="swl">Optical</span><span class="swr">Radar</span></div>
+    <div class="zoomc" id="zoomc"><button type="button" data-z="-1" aria-label="Zoom in">+</button><button type="button" data-z="1" aria-label="Zoom out">−</button><button type="button" data-z="full" id="zFull" title="Zoom until one sensor pixel fills one screen pixel">1:1</button></div>
   </div>
   <aside id="vside">
     <h2>What the satellite sees</h2>
@@ -259,16 +291,21 @@ input[type=range]{width:100%;accent-color:var(--co);height:30px;margin:0}
     <p class="sm mute liveOnly" style="margin:6px 0 0">The real Earth from your satellite's orbit, live: NASA Blue Marble and Black Marble imagery, relief, sun glint, clouds and the atmosphere, moving as the satellite flies.</p>
     <p class="sm mute closeOnly" id="closeTxt" style="margin:6px 0 0">A synthetic scene sampled at your resolution and scrolling as the satellite flies. Radar sees through cloud and at night; a camera needs daylight and clear sky.</p>
     <div id="vbanner"></div>
+    <div class="vsec closeOnly" id="llBox"><h3>Look at any spot</h3>
+      <p class="sm mute" style="margin:0 0 6px">Type a latitude and longitude (or paste "23.03, 72.58"). You get the newest free optical and radar of that spot side by side, which satellites fly over it next, and the cloud forecast for the optical ones.</p>
+      <div class="ll" style="margin-top:0"><label>Latitude °N<input id="vLat" type="text" inputmode="decimal" placeholder="23.0300"></label><label>Longitude °E<input id="vLon" type="text" inputmode="decimal" placeholder="72.5800"></label></div>
+      <div class="chips" style="margin-top:8px"><button class="chip" type="button" id="vLook" style="border-color:var(--te)">Show newest optical and radar</button><button class="chip" type="button" id="vAimLL">Point my satellite at it</button></div>
+      <p class="sm" id="vLLmsg" style="margin:6px 0 0"></p><div id="vNext"></div></div>
     <div class="vsec liveOnly"><h3>Look</h3><div class="chips" id="looks"></div><p class="hint" id="lookNote" style="font-size:13px;color:var(--mute);margin:6px 0 0"></p>
       <div class="ctl"><div class="lab"><b>Field of view</b><output id="fovO">62°</output></div><input type="range" id="fov" min="8" max="100" value="62" aria-label="Field of view"><div class="hint">Narrow is a telephoto lens; wide is a fisheye. Drag the picture to look around.</div></div>
       <h3>Speed</h3><div class="chips" id="lrates"></div></div>
-    <div class="seg closeOnly" id="vmode"><button type="button" data-m="optical">Camera (optical)</button><button type="button" data-m="sar">Radar (SAR)</button></div>
+    <div class="seg closeOnly" id="vmode" style="grid-template-columns:1fr 1fr 1fr"><button type="button" data-m="optical">Camera (optical)</button><button type="button" data-m="sar">Radar (SAR)</button><button type="button" data-m="cmp">Swipe both</button></div>
     <div class="closeOnly"><div class="seg" id="vsrc"><button type="button" data-s="syn">Synthetic ground</button><button type="button" data-s="real">Real imagery</button></div>
       <div id="realBox" hidden>
         <p class="sm mute" style="margin:6px 0 0">Free imagery, loaded live from ESA, NASA, JAXA and national mapping agencies: for each patch of ground the catalogues are asked which passes exist, and the newest clear pixel on or before the date is kept (clouds and their shadows are skipped by comparing passes).</p>
         <p class="hint" id="rAerNote" style="font-size:12px;color:var(--mute);margin:4px 0 0" hidden></p>
         <div class="f wide" id="rSetC" style="border:0;padding:8px 0 0"><select id="rSet" aria-label="Optical imagery"><option value="best">Sharpest available: aerial photo where published, else Sentinel-2 10 m</option><option value="s2">Newest clear Sentinel-2, 10 m (ESA Copernicus)</option><option value="hls">Newest clear Sentinel-2 + Landsat, 30 m (NASA HLS)</option><option value="eox">Sentinel-2 cloud-free mosaic 2025, 10 m (EOX)</option><option value="viirs">VIIRS daily, about 375 m (NOAA / NASA)</option></select></div>
-        <div class="f wide" id="rSarC" style="border:0;padding:8px 0 0" hidden><select id="rSar" aria-label="Radar data"><option value="s1pc">Real Sentinel-1 radar, C band, 10 m (ESA Copernicus)</option><option value="s1">Real Sentinel-1 radar, 30 m (NASA OPERA RTC)</option><option value="nisar">Real NISAR radar, L band (NASA–ISRO)</option><option value="palsar">Real ALOS-2 PALSAR-2 radar, L band, 25 m yearly mosaic (JAXA)</option><option value="est">Estimated from the optical picture</option></select></div>
+        <div class="f wide" id="rSarC" style="border:0;padding:8px 0 0" hidden><select id="rSar" aria-label="Radar data"><option value="best">Best available: NISAR, L band (NASA–ISRO), Sentinel-1 where NISAR hasn't passed</option><option value="s1pc">Real Sentinel-1 radar, C band, 10 m (ESA Copernicus)</option><option value="s1">Real Sentinel-1 radar, 30 m (NASA OPERA RTC)</option><option value="nisar">Real NISAR radar, L band (NASA–ISRO)</option><option value="palsar">Real ALOS-2 PALSAR-2 radar, L band, 25 m yearly mosaic (JAXA)</option><option value="est">Estimated from the optical picture</option></select></div>
         <label class="tg" id="rSharpC" style="margin-top:6px"><input type="checkbox" id="rSharp"> Sharpen with 10 m detail from the 2025 mosaic (when the camera is finer than 30 m)</label>
         <label class="tg" style="margin-top:6px">Imagery up to <input type="date" id="rDate" style="min-height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;padding:2px 8px"></label>
         <p class="hint" style="font-size:12px;color:var(--mute);margin:2px 0 0">The newest clear pass on or before this date is used, looking back up to six months (radar: four). Pointing at a place sets this to the pass date, or today if the pass is still to come. Gaps are filled from the 2025 cloud-free Sentinel-2 mosaic. ISRO's own Cartosat (50 cm–1 m), LISS and EOS-04 imagery can be viewed on <a href="https://bhuvan-app1.nrsc.gov.in/bhuvan2d/bhuvan/bhuvan2d.php" target="_blank" rel="noopener">Bhuvan</a>; ISRO's servers don't let other sites load it.</p>
@@ -282,7 +319,8 @@ input[type=range]{width:100%;accent-color:var(--co);height:30px;margin:0}
         <button class="chip" type="button" id="aimOff" hidden style="margin-top:8px">Back to the ground track</button></div></div>
     <div class="vsec closeOnly"><h3>Window and speed</h3><div class="chips" id="vwin"></div><div class="chips" id="vspd" style="margin-top:6px"></div>
       <div class="ctl" id="cloudCtl"><div class="lab"><b>Cloud cover</b><output id="cloudO"></output></div><input type="range" id="cloud" min="0" max="100" aria-label="Cloud cover"></div></div>
-    <div class="vsec"><h3>Where the satellite is</h3><canvas id="mini"></canvas></div>
+    <div class="vsec"><h3>Satellites behind the imagery</h3><p class="sm mute" style="margin:0 0 6px">The free imagery here comes from these missions. Tap a name for its orbit and sensor; Locate now shows where it is this minute in 3D orbit.</p><div id="fleetList"></div></div>
+    <div class="vsec"><h3>Where the satellite is</h3><canvas id="mini"></canvas><p class="sm mute" style="margin:4px 0 0">Tap the map to look at that spot.</p></div>
   </aside>
 </section>
 
@@ -496,7 +534,7 @@ footer{border-top:1px solid var(--line);padding:18px clamp(14px,3vw,36px) 40px;c
     <p class="lead">Each choice in the planner, first in one plain sentence, then the engineering: what it is, how it changes the orbit, typical values and a worked example. Sources: SMAD (R1), Fortescue (R2), New SMAD (R35), FCC and IADC rules.</p>
     <div id="lgrps"></div>
   </div>
-  <footer>Earth imagery: NASA Blue Marble and Black Marble (NASA Earth Observatory, public domain); real imagery in the sensor close-up from NASA GIBS and CMR: HLS (Harmonized Landsat Sentinel-2, NASA LP DAAC, contains modified Copernicus Sentinel data), VIIRS corrected reflectance, OPERA RTC-S1 (NASA JPL / ASF, contains modified Copernicus Sentinel-1 data) and NISAR GCOV (NASA/ISRO, ASF); Sentinel-2 cloudless 2025 by EOX IT Services GmbH (s2maps.eu, contains modified Copernicus Sentinel data 2025, CC BY-NC-SA 4.0); Sentinel-2 L2A and Sentinel-1 RTC (contains modified Copernicus Sentinel data), ALOS-2 PALSAR-2 mosaic (© JAXA) and NAIP (USDA) through the Microsoft Planetary Computer; aerial photos © swisstopo, basemap.at (CC BY 4.0), Beeldmateriaal.nl / PDOK (CC BY 4.0), IGN France (Licence Ouverte), PNOA © IGN Spain (CC BY 4.0), GSI Japan, Spatial Services NSW (CC BY 4.0). Satellite models: NASA 3D Resources. Map outlines: Natural Earth. Orbit Planner uses the same model as the Orbit_Selector sheet of the Mission Design Tool (v10), checked against the reference model on 16 test missions. Numbers are first-pass estimates for trade studies; synthetic ground scenes and detail are labelled as such. </footer>
+  <footer>Earth imagery: NASA Blue Marble and Black Marble (NASA Earth Observatory, public domain); real imagery in the sensor close-up from NASA GIBS and CMR: HLS (Harmonized Landsat Sentinel-2, NASA LP DAAC, contains modified Copernicus Sentinel data), VIIRS corrected reflectance, OPERA RTC-S1 (NASA JPL / ASF, contains modified Copernicus Sentinel-1 data) and NISAR GCOV (NASA/ISRO, ASF); Sentinel-2 cloudless 2025 by EOX IT Services GmbH (s2maps.eu, contains modified Copernicus Sentinel data 2025, CC BY-NC-SA 4.0); Sentinel-2 L2A and Sentinel-1 RTC (contains modified Copernicus Sentinel data), ALOS-2 PALSAR-2 mosaic (© JAXA) and NAIP (USDA) through the Microsoft Planetary Computer; aerial photos © swisstopo, basemap.at (CC BY 4.0), Beeldmateriaal.nl / PDOK (CC BY 4.0), IGN France (Licence Ouverte), PNOA © IGN Spain (CC BY 4.0), GSI Japan, Spatial Services NSW (CC BY 4.0). Satellite models: NASA 3D Resources. Map outlines: Natural Earth. Orbital elements of the imaging satellites: CelesTrak. Space weather: NOAA Space Weather Prediction Center. Cloud forecasts: Open-Meteo.com (CC BY 4.0). Concept animations: the Concept Sprint. Orbit Planner uses the same model as the Orbit_Selector sheet of the Mission Design Tool (v10), checked against the reference model on 16 test missions. Numbers are first-pass estimates for trade studies; synthetic ground scenes and detail are labelled as such. </footer>
 </section>
 
 <dialog id="tip"><button class="x" type="button" aria-label="Close" id="tipX">✕</button><div id="tipBody"></div></dialog>
@@ -1409,6 +1447,7 @@ const SCENE = (() => {
   const opt = { tle: true, model: true, others: true, blocked: false, constellation: true, footprint: true, track: true, axes: false, moonOrbit: true, labels: true };
   let M = null, real = false, cloudOff = 0, lastMs = 0, lead = 0, followX = false;
   let extra = null, xLine = null, xPt = null, xLast = -1e15;              // a real satellite from a TLE
+  let fleet = [], fleetFollow = -1;                                         // real imaging satellites (Locate now): live from TLEs
   const LD = () => Math.min(lead, M.orbits.length - 1);
   const v3 = (r, s = 1 / RE) => [r[0] * s, r[2] * s, -r[1] * s];
   const ok = () => !!T;
@@ -1762,6 +1801,21 @@ const SCENE = (() => {
       if (followX && state) { const r = extra.pos(ms), g = A.geo(r, ms);
         Object.assign(state, { lat: g.lat, lon: g.lon, alt: g.alt, speed: extra.speed ? extra.speed(A.norm(r)) : state.speed, shadow: A.inShadow(r, su.u), lst: A.localSolarTime(g.lon, ms), following: extra.name, fPeriod: extra.period / 60, fInc: extra.inc }); }
     } else if (xPt) { xPt.visible = xLine.visible = false; lbl.ext.style.display = "none"; }
+    // data satellites: point, label, one revolution of orbit, ground swath under each
+    fleet.forEach((f, k) => {
+      const r = f.pos(ms), fp = v3(r), g = A.geo(r, ms);
+      f.pt.geometry.attributes.position.array.set(fp); f.pt.geometry.attributes.position.needsUpdate = true; f.pt.visible = true;
+      if (Math.abs(ms - f.last) > f.period * 1000 * 0.03) { const P = f.period * 1000, pts = [], tr = [];
+        for (let j = 0; j <= 200; j++) pts.push(v3(f.pos(ms - P * 0.15 + P * j / 200)));
+        for (let j = -40; j <= 80; j++) { const t = ms + P * j / 120, q = A.geo(f.pos(t), t); tr.push(surf(q.lat, q.lon, 1.003)); }
+        f.line.geometry.dispose(); f.line.geometry = lineGeom(pts); f.track.geometry.dispose(); f.track.geometry = lineGeom(tr); f.last = ms; }
+      f.foot.geometry.dispose(); f.foot.geometry = lineGeom(A.circle(g.lat, g.lon, f.swath / 2 / RE * A.R2D, 48).map(([la, lo]) => surf(la, lo, 1.006)));
+      f.line.visible = f.track.visible = f.foot.visible = !onSat;
+      if (!onSat) project(fp, f.lbl); else f.lbl.style.display = "none";
+      f.geo = g;
+      if (k === fleetFollow) { if (view.follow) view.target = fp;
+        if (state) Object.assign(state, { lat: g.lat, lon: g.lon, alt: g.alt, speed: Math.sqrt(A.MU * (2 / A.norm(r) - 1 / f.a)), shadow: A.inShadow(r, su.u), lst: A.localSolarTime(g.lon, ms), following: f.name, fPeriod: f.period / 60, fInc: f.inc }); }
+    });
     if (!view.follow) view.target = [0, 0, 0];
     let chaseOn = false;
     if (onSat && local) {
@@ -1831,7 +1885,21 @@ const SCENE = (() => {
     renderer.setScissorTest(false); renderer.setViewport(0, 0, hr.width, hr.height);
     hide.forEach((o, k) => o.visible = vis[k]); atmo.material.uniforms.H.value = H0;
   }
-  return { init, attach, resize, setMission, frame, preset, opt, view, look, chase, ok, setShift, loadReal, setModel, setLook, setInset, setPlace, inset: iv, big, setAttitude: (m, pl) => { attMode = m; attPlace = pl; }, setOrbit0: o => { if (M && M.orbits.length && o) { M.orbits[0] = o; lastTrack = -1e15; } }, orbit0: () => M && M.orbits[0], setLead: k => { followX = k === "tle"; lead = typeof k === "number" ? k : 0; lastTrack = -1e15; }, setExtra: x => { extra = x; xLast = -1e15; },
+  function setFleet(list, follow) {
+    if (!T) return;
+    for (const f of fleet) { scene.remove(f.pt, f.line); earth.remove(f.track, f.foot); [f.pt, f.line, f.track, f.foot].forEach(o => o.geometry.dispose()); f.lbl.remove(); }
+    fleet = (list || []).map(s => {
+      const col = new T.Color(s.color), mk = (C, op) => new C(new T.BufferGeometry(), new T.LineBasicMaterial({ color: col, transparent: true, opacity: op }));
+      const pt = new T.Points(new T.BufferGeometry().setAttribute("position", new T.BufferAttribute(new Float32Array(3), 3)), new T.PointsMaterial({ color: col, size: 9, sizeAttenuation: false }));
+      const line = mk(T.Line, 0.75), track = mk(T.Line, 0.55), foot = mk(T.LineLoop, 0.95);
+      const lb = document.createElement("span"); lb.className = "lb lb-fleet"; lb.style.color = s.color; lb.textContent = s.name; labelsEl.appendChild(lb);
+      scene.add(pt, line); earth.add(track, foot);
+      return Object.assign({}, s, { pt, line, track, foot, lbl: lb, last: -1e15 });
+    });
+    fleetFollow = follow == null ? -1 : follow;
+  }
+  const fleetState = () => fleet.map(f => ({ name: f.name, color: f.color, geo: f.geo }));
+  return { setFleet, fleetState, followFleet: k => { fleetFollow = k; }, init, attach, resize, setMission, frame, preset, opt, view, look, chase, ok, setShift, loadReal, setModel, setLook, setInset, setPlace, inset: iv, big, setAttitude: (m, pl) => { attMode = m; attPlace = pl; }, setOrbit0: o => { if (M && M.orbits.length && o) { M.orbits[0] = o; lastTrack = -1e15; } }, orbit0: () => M && M.orbits[0], setLead: k => { followX = k === "tle"; fleetFollow = -1; lead = typeof k === "number" ? k : 0; lastTrack = -1e15; }, setExtra: x => { extra = x; xLast = -1e15; },
     model: () => model, isReal: () => real, canvas: () => renderer && renderer.domElement };
 })();
 
@@ -2111,6 +2179,17 @@ const IMAGERY = (() => {
     }
     e.done = true; e.ver++; stat.ver++;
   }
+  // light speckle reduction for 10 m Sentinel-1: 3 × 3 mean over pixels that have data (like a 3-look product)
+  function despeckle(img) {
+    const a = img.data, o = new ImageData(256, 256), b = o.data;
+    for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) {
+      const q = (y * 256 + x) * 4; if (!a[q + 3]) continue;
+      let sum = 0, n = 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const yy = y + dy, xx = x + dx; if (yy < 0 || yy > 255 || xx < 0 || xx > 255) continue; const k = (yy * 256 + xx) * 4; if (a[k + 3]) { sum += a[k]; n++; } }
+      b[q] = b[q + 1] = b[q + 2] = sum / n; b[q + 3] = 255;
+    }
+    return o;
+  }
   async function buildPCSAR(e, date) {   // Sentinel-1 RTC (10 m) or the JAXA PALSAR-2 yearly mosaic: newest pass first, older ones fill
     const ly = L[e.kind], t1 = date > todayISO() ? todayISO() : date;
     const list = await pcItems(ly, e.z, e.x, e.y, t1, e.kind === "palsar" ? 365 * 12 : LB_SAR);
@@ -2127,7 +2206,7 @@ const IMAGERY = (() => {
         a[q] = a[q + 1] = a[q + 2] = v; a[q + 3] = 255; add++;
       }
       if (add < 300) continue;
-      cov += add; e.dates.push(e.kind === "palsar" ? c.date.slice(0, 4) : c.date); cx.putImageData(acc, 0, 0); e.cover = cov / 65536; e.ver++; stat.ver++;
+      cov += add; e.dates.push(e.kind === "palsar" ? c.date.slice(0, 4) : c.date); cx.putImageData(e.kind === "s1pc" ? despeckle(acc) : acc, 0, 0); e.cover = cov / 65536; e.ver++; stat.ver++;
       if (e.cover > 0.985) break;
     }
     e.done = true; e.ver++; stat.ver++;
@@ -2254,8 +2333,15 @@ const IMAGERY = (() => {
   }
   // real radar for one strip, into a transparent canvas (grey); pixels left transparent have no radar pass
   function drawSAR(cx, g, o) {
-    const deps = [[slowDep, slowDep.ver]], r = { deps, res: 20000, d0: null, d1: null, cover: 0, drawn: 0, fb: false }, kind = { s1: "s1", nisar: "nisar", palsar: "palsar" }[o.sar] || "s1pc", ly = L[kind];
+    const deps = [[slowDep, slowDep.ver]], r = { deps, res: 20000, d0: null, d1: null, cover: 0, drawn: 0, fb: false }, kind = { s1: "s1", nisar: "nisar", palsar: "palsar", s1pc: "s1pc" }[o.sar] || "best", ly = L[kind];
     cx.save(); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high";
+    if (kind === "best") {               // NISAR (L band, NASA–ISRO) wherever it has passed; Sentinel-1 underneath fills the rest
+      const fk = pcSlow() ? "s1" : "s1pc", fl = L[fk], f = drawLayer(cx, g, fk, fl.z, fl.res, o.date, deps, 2);
+      if (f.drawn && f.cover > 0.02) { r.drawn = f.drawn; r.cover = f.cover; r.res = fl.res; r.fb = fk === "s1"; r.s1 = { d1: f.d1, cover: f.cover }; merge(r, f); }
+      const n = drawLayer(cx, g, "nisar", L.nisar.z, L.nisar.res, o.date, deps, 3); cx.restore();
+      if (n.drawn && n.cover > 0.02) { r.drawn = Math.max(r.drawn, n.drawn); r.cover = Math.min(1, Math.max(r.cover, n.cover)); r.res = Math.min(r.res, L.nisar.res); r.nisar = { d1: n.d1, cover: n.cover }; merge(r, n); }
+      return r;
+    }
     if (kind === "s1pc" && pcSlow()) {   // Planetary Computer throttling: NASA's OPERA Sentinel-1 (30 m) underneath
       const f = drawLayer(cx, g, "s1", L.s1.z, L.s1.res, o.date, deps, 2);
       if (f.drawn) { r.drawn = f.drawn; r.cover = f.cover; r.res = L.s1.res; r.fb = true; merge(r, f); }
@@ -2542,6 +2628,9 @@ const PAYLOAD = (() => {
         let realPx = 0;
         for (let q = 0, i = 0; q < d.length; q += 4, i++) {
           if (sd && sd[q + 3] > 128) { d[q] = d[q + 1] = d[q + 2] = sd[q]; realPx++; continue; }      // real backscatter
+          if (P.real.sar !== "est") {          // no real pass here (yet): a dim, hatched estimate, so it can't be mistaken for real radar
+            const px = i % tw, py = (i / tw) | 0, h = (px + py) % 14 < 2 ? 0.55 : 1;
+            d[q] = d[q + 1] = d[q + 2] = clamp(Math.sqrt(IMAGERY.sarOf(d[q], d[q + 1], d[q + 2])) * 255 * 0.5 * h, 0, 255); continue; }
           const s0 = IMAGERY.sarOf(d[q], d[q + 1], d[q + 2]) * (ratio ? ratio[i] : 1), sp = -(Math.log(rr() + 1e-9) + Math.log(rr() + 1e-9) + Math.log(rr() + 1e-9)) / 3;
           const v = clamp(Math.sqrt(s0 * sp) * 255 * 1.12, 0, 255); d[q] = d[q + 1] = d[q + 2] = v; }
         if (sr) sr.frac = realPx / (d.length / 4);
@@ -2554,34 +2643,48 @@ const PAYLOAD = (() => {
         for (let q = 0; q < 900; q++) { const s = Math.max(1, 3 * k); x.fillStyle = `rgba(255,${190 + rr() * 50 | 0},110,${0.5 + rr() * 0.5})`; x.fillRect(rr() * tw, rr() * th, s, s); }
         x.globalCompositeOperation = "source-over"; }
     } else if (!SAR && info.sunEl < 12) { x.fillStyle = `rgba(30,20,10,${(12 - Math.max(-4, info.sunEl)) / 16 * 0.45})`; x.fillRect(0, 0, tw, th); }
-    const sarReal = sr && sr.frac > 0.02 ? { frac: sr.frac, res: sr.res, d0: sr.d0, d1: sr.d1, fb: sr.fb } : null;
+    const sarReal = sr && sr.frac > 0.02 ? { frac: sr.frac, res: sr.res, d0: sr.d0, d1: sr.d1, fb: sr.fb, nis: sr.nisar ? sr.nisar.cover : 0, nd1: sr.nisar ? sr.nisar.d1 : null, sd1: sr.s1 ? sr.s1.d1 : null } : null;
     return { c, info, deps: sr ? r.deps.concat(sr.deps) : r.deps, res: r.res, d0: r.d0, d1: r.d1, src: r.src, aer: r.aer, aerYear: r.aerYear, fill: r.fill, sharp: !!r.sharp, hlsCover: r.hlsCover, sarReal, at: performance.now(), detail };
   }
   function init(canvas) { cv = canvas; cx = cv.getContext("2d"); }
+  let cv2 = null;
   function render(P) {
-    // P: { mode, gsd, W (ground width m), s (along-track m), where(s)->{biome,sunEl,seed,...}, wkey(idx), clouds }
+    // P: { mode, gsd, W (ground width m), s (along-track m), where(s)->{biome,sunEl,seed,...}, wkey(idx), clouds, split (0–1: radar right of it) }
     if (!cv) return null;
     const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
     dispW = Math.max(50, Math.round(r.width * dpr)); dispH = Math.max(50, Math.round(r.height * dpr));
     if (cv.width !== dispW || cv.height !== dispH) { cv.width = dispW; cv.height = dispH; }
     const Hm = P.W * dispH / dispW, gpx = Math.max(P.gsd, P.W / Math.min(dispW, 1400));
     P.gpx = Math.round(gpx * 1000) / 1000; P.TH = Math.max(Hm / 2, 200);
+    budget = P.split != null ? 2 : 1;
+    const a = paint(P, cx, P.mode, Hm);
+    let b = null;
+    if (P.split != null) {                 // swipe comparison: the second mode (radar) right of the divider
+      if (!cv2) cv2 = document.createElement("canvas");
+      if (cv2.width !== dispW || cv2.height !== dispH) { cv2.width = dispW; cv2.height = dispH; }
+      b = paint(P, cv2.getContext("2d"), P.mode2 || "sar", Hm);
+      const sx = Math.round(clamp(P.split, 0, 1) * dispW); if (sx < dispW) cx.drawImage(cv2, sx, 0, dispW - sx, dispH, sx, 0, dispW - sx, dispH);
+    }
+    return { info: a.info, gpx: P.gpx, limitedByScreen: P.gpx > P.gsd * 1.001, heightM: Hm, real: a.real, real2: b ? b.real : null };
+  }
+  function paint(P0, cx, mode, Hm) {
+    const P = Object.assign({}, P0, { mode });
     const scale = dispW / P.W;      // display px per metre
     cx.imageSmoothingEnabled = false; cx.fillStyle = "#000"; cx.fillRect(0, 0, dispW, dispH);
     const yTop = P.s + Hm / 2, yBot = P.s - Hm / 2;          // along-track window, satellite at the centre
     let info = null; const real = P.real ? { res: 20000, d0: null, d1: null, pending: false, detail: false, src: "bm", fill: false, hlsCover: 0, nT: 0, sar: null } : null;
-    budget = 1;
     for (let idx = Math.floor(yBot / P.TH); idx <= Math.floor(yTop / P.TH); idx++) {
       const t = tile(idx, P), top = idx * P.TH + P.TH;
       cx.drawImage(t.c, 0, (yTop - top) * scale, dispW, P.TH * scale + 1);
       if (P.s >= idx * P.TH && P.s < top) info = t.info;
       if (real && t.deps) { real.res = Math.min(real.res, t.res); real.detail = real.detail || t.detail; if (IMAGERY.pending(t.deps)) real.pending = true;
         const rk = { bm: 0, viirs: 1, eox: 2, hls: 3, s2: 4, aer: 5 }; if ((rk[t.src] || 0) > (rk[real.src] || 0)) real.src = t.src; if (t.aer) { real.aer = t.aer; real.aerYear = t.aerYear; } real.fill = real.fill || t.fill; real.sharp = real.sharp || t.sharp; real.hlsCover += t.hlsCover || 0; real.nT++;
-        if (t.sarReal) { const s = real.sar || (real.sar = { frac: 0, n: 0, res: t.sarReal.res, d0: null, d1: null }); s.frac += t.sarReal.frac; s.n++; if (t.sarReal.fb) s.fb = true;
+        if (t.sarReal) { const s = real.sar || (real.sar = { frac: 0, n: 0, res: t.sarReal.res, d0: null, d1: null, nis: 0, nd1: null, sd1: null }); s.frac += t.sarReal.frac; s.n++; if (t.sarReal.fb) s.fb = true;
+          s.nis += t.sarReal.nis || 0; if (t.sarReal.nd1 && (!s.nd1 || t.sarReal.nd1 > s.nd1)) s.nd1 = t.sarReal.nd1; if (t.sarReal.sd1 && (!s.sd1 || t.sarReal.sd1 > s.sd1)) s.sd1 = t.sarReal.sd1;
           if (t.sarReal.d0 && (!s.d0 || t.sarReal.d0 < s.d0)) s.d0 = t.sarReal.d0; if (t.sarReal.d1 && (!s.d1 || t.sarReal.d1 > s.d1)) s.d1 = t.sarReal.d1; }
         if (t.d0 && (!real.d0 || t.d0 < real.d0)) real.d0 = t.d0; if (t.d1 && (!real.d1 || t.d1 > real.d1)) real.d1 = t.d1; }
     }
-    return { info, gpx: P.gpx, limitedByScreen: P.gpx > P.gsd * 1.001, heightM: Hm, real };
+    return { info, real };
   }
   function clear() { cache.clear(); }
   return { init, render, clear };
@@ -2804,6 +2907,7 @@ if (typeof module !== "undefined") module.exports = PRECISE;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (x, d = 0) => (x == null || !isFinite(x)) ? "—" : Number(x).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const L = OSM.LAUNCH, PT = OSM.PTYPES, A = ASTRO;
 const isOpt = p => p.ptype === PT[0], isSar = p => p.ptype === PT[1], isImg = p => isOpt(p) || isSar(p);
 const isComm = p => [PT[2], PT[3], PT[4]].includes(p.ptype);
@@ -2866,7 +2970,7 @@ const EXAMPLES = [
 // ------------------------------------------------------------------ state
 const KEY = "orbit-planner-v2";
 const S = { P: Object.assign({}, OSM.DEFAULT), lonT: 78, eng: false, sel: null, OUT: null, sim: Date.now(), playing: true,
-  orate: 60, vrate: 1 / 50, vmode: null, vlive: true, real: { on: true, set: "best", sar: "s1pc", sharp: true, date: new Date().toISOString().slice(0, 10), detail: 0 }, aim: null, lead: 0, lrate: 1, look: "ahead", ocam: "earth", model: "auto", vW: 2000, clouds: 35, vgsd: 3, tRef: Date.now(), mkey: "0" };
+  orate: 60, vrate: 1 / 50, vmode: null, vlive: true, real: { on: true, set: "best", sar: "best", sharp: true, date: new Date().toISOString().slice(0, 10), detail: 0 }, aim: null, lead: 0, lrate: 1, look: "ahead", ocam: "earth", model: "auto", vW: 2000, vcmp: false, split: 0.5, pan: { x: 0, y: 0 }, clouds: 35, vgsd: 3, tRef: Date.now(), mkey: "0" };
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.P) { Object.assign(S.P, s.P); S.lonT = s.lonT ?? 78; S.eng = !!s.eng; } } catch (e) {}
 try { const q = new URLSearchParams(location.search).get("m"); if (q) { const s = JSON.parse(decodeURIComponent(escape(atob(q)))); Object.assign(S.P, s.P || {}); if (s.lonT != null) S.lonT = s.lonT; } } catch (e) {}
 if (!PT.includes(S.P.ptype)) S.P.ptype = PT[0]; if (!L.includes(S.P.launch)) S.P.launch = L[0];
@@ -3113,6 +3217,7 @@ function drawMap(cv, st, ms, view, noNight) {   // view: {lon0, lat0, span} (spa
     else if (sx + sw > TEX.day.width) { const a = TEX.day.width - sx; x.drawImage(img, sx * fx, sy * fx, a * fx, sh * fx, 0, 0, a / sw * W, H); x.drawImage(img, 0, sy * fx, (sw - a) * fx, sh * fx, a / sw * W, 0, (sw - a) / sw * W, H); }
     else x.drawImage(img, sx * fx, sy * fx, sw * fx, sh * fx, 0, 0, W, H); };
   blit(TEX.day); if (!noNight) blit(nightLayer(ms));
+  if (cv.id === "mini") cv._v = { lo0, la0, sp };
   if (!st) return;
   const line = (pts, col, w, dash) => { x.strokeStyle = col; x.lineWidth = w * dpr; x.setLineDash(dash ? [4 * dpr, 4 * dpr] : []); x.beginPath(); let pl = null;
     for (const [la, lo] of pts) { const px = X(lo), py = Y(la); if (pl === null || Math.abs(px - pl) > W / 2) x.moveTo(px, py); else x.lineTo(px, py); pl = px; } x.stroke(); x.setLineDash([]); };
@@ -3121,6 +3226,8 @@ function drawMap(cv, st, ms, view, noNight) {   // view: {lon0, lat0, span} (spa
   const tg = A.circle(latT(), S.lonT, view ? 1.2 : 2.5, 24); line(tg, "#7fe3d0", 1.4);
   x.fillStyle = "#ffd0c2"; for (const [la, lo] of st.sats || []) { x.beginPath(); x.arc(X(lo), Y(la), 1.8 * dpr, 0, 6.3); x.fill(); }
   x.fillStyle = "#ff7a5c"; x.strokeStyle = "#fff"; x.lineWidth = 1.5 * dpr; x.beginPath(); x.arc(X(st.lon), Y(st.lat), 4.5 * dpr, 0, 6.3); x.fill(); x.stroke();
+  if (st.fleet) for (const f of st.fleet) { if (!f.geo) continue; x.fillStyle = f.color; x.beginPath(); x.arc(X(f.geo.lon), Y(f.geo.lat), 4 * dpr, 0, 6.3); x.fill(); x.font = `600 ${11 * dpr}px Inter, sans-serif`; x.fillText(f.name, X(f.geo.lon) + 6 * dpr, Y(f.geo.lat) - 5 * dpr); }
+  if (S.aim && S.aim.free) { x.strokeStyle = "#fff"; x.lineWidth = 1.5 * dpr; x.beginPath(); x.arc(X(S.aim.lon), Y(S.aim.lat), 5 * dpr, 0, 6.3); x.stroke(); }
   const su = A.sun(ms), sl = A.wrap180((su.ra - A.gmst(ms)) * A.R2D), sd = su.dec * A.R2D;
   x.fillStyle = "#ffd27a"; x.beginPath(); x.arc(X(sl), Y(sd), 4 * dpr, 0, 6.3); x.fill();
 }
@@ -3148,7 +3255,7 @@ function setLook(k) { S.look = k; const L0 = LOOKS.find(x => x[0] === k); if (k 
   for (const b of $("looks").children) b.setAttribute("aria-pressed", b.dataset.k === k ? "true" : "false");
   $("lookNote").textContent = k === "down" ? "Looking straight down, the global imagery is about 10 km per pixel: for detail at your resolution, use Sensor close-up." : k === "chase" ? `Model: ${SCENE.model().name}. Change it in 3D orbit › Satellite model, or load your own STL there.` : ""; }
 function setLive(on) {
-  S.vlive = on && SCENE.ok(); $("liveHost").hidden = !S.vlive; $("sensor").hidden = S.vlive; for (const id of ["ovMode", "ovScale", "night"]) $(id).style.visibility = S.vlive ? "hidden" : "";
+  S.vlive = on && SCENE.ok(); $("liveHost").hidden = !S.vlive; $("sensor").hidden = S.vlive; for (const id of ["ovMode", "ovScale", "night", "zoomc"]) $(id).style.visibility = S.vlive ? "hidden" : "";
   document.querySelector(".dir").style.display = S.vlive ? "none" : ""; $("ovLive").hidden = !S.vlive; $("ovSim").textContent = S.vlive ? "Live 3D view · NASA imagery" : "Simulated scene";
   for (const b of $("vlive").children) b.setAttribute("aria-pressed", (b.dataset.l === "live") === S.vlive ? "true" : "false");
   for (const el of document.querySelectorAll(".closeOnly")) el.hidden = S.vlive; for (const el of document.querySelectorAll(".liveOnly")) el.hidden = !S.vlive;
@@ -3164,10 +3271,11 @@ function buildViewUI() {
   $("fov").addEventListener("input", e => { SCENE.setLook({ fov: +e.target.value }); $("fovO").textContent = e.target.value + "°"; });
   const mk = (id, arr, cur, f) => { $(id).innerHTML = arr.map(([v, l], i) => `<button class="chip" type="button" data-i="${i}" aria-pressed="${v === cur}">${l}</button>`).join("");
     $(id).addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (!b) return; f(arr[+b.dataset.i][0]); for (const x of $(id).children) x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); };
-  mk("vwin", WINS, S.vW, v => { S.vW = v; }); mk("vspd", SPDS, S.vrate, v => { S.vrate = v; });
+  mk("vwin", WINS, S.vW, v => { setW(v); }); mk("vspd", SPDS, S.vrate, v => { S.vrate = v; });
+  buildZoomPan();
   $("fly").innerHTML = FLY.map(([k, l]) => `<button class="chip" type="button" data-k="${k}">${l}</button>`).join("");
   $("fly").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) flyTo(b.dataset.k); });
-  $("vmode").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; S.vmode = b.dataset.m; viewPanel(); });
+  $("vmode").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; S.vcmp = b.dataset.m === "cmp"; if (!S.vcmp) S.vmode = b.dataset.m; viewPanel(); });
   $("vgsd").addEventListener("input", e => { S.vov = +gsdS.from(+e.target.value).toPrecision(2); viewPanel(); });
   $("vgsdH").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.a === "apply") { S.P.gsd = S.vov; S.vov = null; run(true, true); } else { S.vov = null; viewPanel(); } });
   $("cloud").value = S.clouds; $("cloud").addEventListener("input", e => { S.clouds = +e.target.value; $("cloudO").textContent = S.clouds + "%"; });
@@ -3181,7 +3289,7 @@ function buildViewUI() {
   $("rDet").addEventListener("input", e => { S.real.detail = +e.target.value / 100; $("rDetO").textContent = e.target.value + "%"; });
   $("sites").innerHTML = SITES.map(([n], i) => `<button class="chip" type="button" data-i="${i}">${esc(n)}</button>`).join("");
   $("sites").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) aimAt(SITES[+b.dataset.i]); });
-  $("aimOff").addEventListener("click", () => { S.aim = null; S.tRef = S.sim; S.mkey = String(Math.random()); PAYLOAD.clear(); viewPanel(); });
+  $("aimOff").addEventListener("click", () => { S.aim = null; S.pan = { x: 0, y: 0 }; S.tRef = S.sim; S.mkey = String(Math.random()); PAYLOAD.clear(); viewPanel(); });
 }
 // real places to point at, for the real-imagery close-up
 const SITES = [["Ahmedabad", 23.03, 72.58], ["Rann of Kutch", 23.85, 70.2], ["Mumbai port", 18.95, 72.93], ["Dubai, Palm Jumeirah", 25.112, 55.139], ["Nile delta farms", 30.75, 31.05],
@@ -3194,55 +3302,111 @@ function aimAt(site) {
   const ps = A.passes(ORB, lat, lon, S.sim, S.sim + 30 * 86400e3, { mode: "img", offn }).filter(x => x.sunEl >= need);
   if (!ps.length) { toast(`No pass within ${fmt(offn)}° off-nadir${need > 0 ? " in daylight" : ""} in the next 30 days`); return; }
   const x = ps[0], a = A.geo(ORB.pos(x.tca - 5e3), x.tca - 5e3), b = A.geo(ORB.pos(x.tca + 5e3), x.tca + 5e3);
-  S.sim = x.tca; S.aim = { name, lat, lon, offn: x.minOffn, tca: x.tca, head: bearing(a, b) };
+  S.sim = x.tca; S.aim = { name, lat, lon, offn: x.minOffn, tca: x.tca, head: bearing(a, b) }; S.pan = { x: 0, y: 0 };
   const pd = new Date(x.tca).toISOString().slice(0, 10); S.real.date = pd > todayISO() ? todayISO() : pd; $("rDate").value = S.real.date;   // newest imagery on or before the pass
   PAYLOAD.clear(); viewPanel();
   toast(`Next pass over ${name}: ${dayLbl(x.tca)}, ${new Date(x.tca).toISOString().slice(11, 16)} UTC, ${fmt(x.minOffn)}° off-nadir`);
 }
-function realStatus(real, m) {
-  const el = $("rStat"); if (!real) { el.textContent = ""; return; }
-  const st = IMAGERY.stat, LY = IMAGERY.LAYERS;
-  if (st.blocked) { el.innerHTML = `<span style="color:var(--bad)">This page can't reach NASA's imagery server.</span> The claude.ai preview blocks images from other sites; real imagery works once the planner is on your GitHub Pages site, or opened from the downloaded folder through a local web server (for example <code>python -m http.server</code>). Showing the synthetic ground meanwhile.`; $("ovSim").textContent = "Synthetic: NASA imagery can't load here"; return; }
-  const span = (a, b) => a ? (a === b ? ` from ${a}` : ` from ${a} to ${b}`) : "";
-  const future = S.aim && new Date(S.aim.tca).toISOString().slice(0, 10) > todayISO();
-  const parts = [], hc = real.nT ? real.hlsCover / real.nT : 0;
-  const SARN = { s1pc: "Sentinel-1 at 10 m (ESA Copernicus)", s1: "Sentinel-1 at 30 m (NASA OPERA)", nisar: "NISAR, L band (NASA–ISRO)", palsar: "ALOS-2 PALSAR-2 L-band yearly mosaic at 25 m (JAXA)" };
-  const SARB = { s1pc: "Sentinel-1", s1: "Sentinel-1", nisar: "NISAR", palsar: "ALOS-2 PALSAR-2" };
-  if (m === "sar" && S.real.sar === "est") {
-    parts.push(`Radar look estimated from the optical picture, not real radar data`);
-    $("ovSim").textContent = "Radar estimated from optical";
-  } else if (m === "sar") {
-    const sr = real.sar, nm = sr && sr.fb ? SARN.s1 + " (the Planetary Computer is limiting requests, so NASA's copy is used)" : SARN[S.real.sar] || SARN.s1pc, f = sr ? sr.frac / sr.n : 0, lb = S.real.sar === "palsar" ? "years" : `${IMAGERY.LB_SAR} days`;
-    parts.push(sr ? `Real radar: ${nm}${span(sr.d0, sr.d1)}${f < 0.97 ? `, ${Math.round(f * 100)}% of the picture (the rest estimated from the optical image)` : ""}` : real.pending ? `Looking for ${nm} passes…` : `No ${nm} pass found here in the ${lb} before ${S.real.date}: radar look estimated from the optical image`);
-    $("ovSim").textContent = sr ? `Real radar · ${SARB[S.real.sar] || "Sentinel-1"}${sr.d1 ? " · " + sr.d1 : ""}` : "Radar estimated from optical";
-  } else {
-    if (real.src === "aer") parts.push(`Aerial photo from the national survey (${real.aer}${real.aerYear && /^\d{4}$/.test(real.aerYear) ? ", " + real.aerYear : ""}), sharper than any free satellite; satellite imagery around it`);
-    else if (real.src === "hls" && S.real.set !== "hls") parts.push(`Real Sentinel-2 / Landsat at 30 m (NASA HLS), newest clear pixels${span(real.d0, real.d1)}: the Planetary Computer is limiting requests from this browser for now, so NASA's 30 m copy is used until it lets the 10 m tiles through${hc < 0.97 && real.fill ? `; gaps from the ${IMAGERY.EOXY} mosaic` : ""}`);
-    else if (real.src === "s2") parts.push(`Real Sentinel-2 at 10 m (ESA Copernicus, via Microsoft Planetary Computer), newest clear pixels${span(real.d0, real.d1)}${hc < 0.97 && real.fill ? `; gaps from the ${IMAGERY.EOXY} cloud-free mosaic` : ""}`);
-    else if (real.src === "hls") parts.push(`Real Sentinel-2 / Landsat at 30 m (HLS), newest clear pixels${span(real.d0, real.d1)}${real.sharp ? `, sharpened with 10 m detail from the ${IMAGERY.EOXY} cloud-free mosaic` : ""}${hc < 0.97 && real.fill ? `; gaps from that mosaic` : ""}`);
-    else if (real.src === "eox") parts.push(S.real.set === "eox" ? `Real Sentinel-2 cloud-free mosaic of ${IMAGERY.EOXY} at 10 m (EOX)` : IMAGERY.pcSlow() ? `The Planetary Computer is limiting requests from this browser for now: showing the ${IMAGERY.EOXY} cloud-free Sentinel-2 mosaic (10 m) until newer passes load` : `No clear Sentinel-2 pass here in the six months before ${S.real.date}${real.pending ? " yet" : ""}: showing the ${IMAGERY.EOXY} cloud-free Sentinel-2 mosaic (10 m)`);
-    else if (real.src === "viirs") parts.push(`Real VIIRS at about 375 m${span(real.d0, real.d1)}`);
-    else parts.push("Blue Marble only (no tile here yet)");
-    $("ovSim").textContent = real.src === "aer" ? `Aerial photo · ${real.aer.split(",").pop().trim()}` : real.src === "s2" ? `Real Sentinel-2 · ${real.d1 || ""}` : real.src === "hls" ? `Real imagery · ${real.d1 || ""}${real.sharp ? " · sharpened" : ""}` : real.src === "eox" ? `Real imagery · ${IMAGERY.EOXY} mosaic` : real.src === "viirs" ? `Real imagery · VIIRS ${real.d1 || ""}` : "Real imagery loading";
+const SARN = { s1pc: "Sentinel-1 at 10 m (ESA Copernicus)", s1: "Sentinel-1 at 30 m (NASA OPERA)", nisar: "NISAR, L band (NASA–ISRO)", palsar: "ALOS-2 PALSAR-2 L-band yearly mosaic at 25 m (JAXA)", best: "NISAR or Sentinel-1" };
+const SARB = { s1pc: "Sentinel-1", s1: "Sentinel-1", nisar: "NISAR", palsar: "ALOS-2 PALSAR-2", best: "NISAR" };
+const span = (a, b) => a ? (a === b ? ` from ${a}` : ` from ${a} to ${b}`) : "";
+function sarInfo(real) {
+  const k = S.real.sar;
+  if (k === "est") return { t: "Radar look estimated from the optical picture, not real radar data", b: "Radar estimated from optical" };
+  const sr = real && real.sar, f = sr ? sr.frac / sr.n : 0, lb = k === "palsar" ? "years" : `${IMAGERY.LB_SAR} days`, nm = SARN[k] || SARN.best;
+  if (!sr) return real && real.pending ? { t: `Looking for ${nm} passes…`, b: "Radar loading" } : { t: `No ${nm} pass found here in the ${lb} before ${S.real.date}: the dim, hatched picture is only estimated from the optical image`, b: "Radar estimated from optical" };
+  const rest = f < 0.97 ? `; ${Math.round((1 - f) * 100)}% of the picture has no pass${real.pending ? " yet" : ""} and is estimated (dim, hatched)` : "";
+  if (k === "best") {
+    const nf = sr.nis / sr.n, s1n = sr.fb ? "Sentinel-1 at 30 m (NASA OPERA; the Planetary Computer is limiting requests)" : "Sentinel-1 at 10 m (ESA)";
+    if (nf > 0.9) return { t: `Real radar: NISAR, L band (NASA–ISRO)${span(sr.d0, sr.d1)}${rest}`, b: `Real radar · NISAR${sr.nd1 ? " · " + sr.nd1 : ""}` };
+    if (nf > 0.03) return { t: `Real radar: NISAR, L band (NASA–ISRO), on ${Math.round(nf * 100)}% of the picture (pass of ${sr.nd1}); ${s1n} for the rest (up to ${sr.sd1 || sr.d1})${rest}`, b: `Real radar · NISAR + Sentinel-1 · ${sr.d1 || ""}` };
+    return { t: `Real radar: ${s1n}${span(sr.d0, sr.d1)}; NISAR hasn't passed here in the ${lb} before ${S.real.date}${rest}`, b: `Real radar · Sentinel-1${sr.d1 ? " · " + sr.d1 : ""}` };
   }
-  if (real.detail) { parts.push("with simulated detail added below 30 m"); $("ovSim").textContent += " + simulated detail"; }
+  return { t: `Real radar: ${sr.fb ? SARN.s1 + " (the Planetary Computer is limiting requests, so NASA's copy is used)" : nm}${span(sr.d0, sr.d1)}${rest}`, b: `Real radar · ${SARB[k] || "Sentinel-1"}${sr.d1 ? " · " + sr.d1 : ""}` };
+}
+function optInfo(real) {
+  const hc = real.nT ? real.hlsCover / real.nT : 0; let t;
+  if (real.src === "aer") t = `Aerial photo from the national survey (${real.aer}${real.aerYear && /^\d{4}$/.test(real.aerYear) ? ", " + real.aerYear : ""}), sharper than any free satellite; satellite imagery around it`;
+  else if (real.src === "hls" && S.real.set !== "hls") t = `Real Sentinel-2 / Landsat at 30 m (NASA HLS), newest clear pixels${span(real.d0, real.d1)}: the Planetary Computer is limiting requests from this browser for now, so NASA's 30 m copy is used until it lets the 10 m tiles through${hc < 0.97 && real.fill ? `; gaps from the ${IMAGERY.EOXY} mosaic` : ""}`;
+  else if (real.src === "s2") t = `Real Sentinel-2 at 10 m (ESA Copernicus, via Microsoft Planetary Computer), newest clear pixels${span(real.d0, real.d1)}${hc < 0.97 && real.fill ? `; gaps from the ${IMAGERY.EOXY} cloud-free mosaic` : ""}`;
+  else if (real.src === "hls") t = `Real Sentinel-2 / Landsat at 30 m (HLS), newest clear pixels${span(real.d0, real.d1)}${real.sharp ? `, sharpened with 10 m detail from the ${IMAGERY.EOXY} cloud-free mosaic` : ""}${hc < 0.97 && real.fill ? `; gaps from that mosaic` : ""}`;
+  else if (real.src === "eox") t = S.real.set === "eox" ? `Real Sentinel-2 cloud-free mosaic of ${IMAGERY.EOXY} at 10 m (EOX)` : IMAGERY.pcSlow() ? `The Planetary Computer is limiting requests from this browser for now: showing the ${IMAGERY.EOXY} cloud-free Sentinel-2 mosaic (10 m) until newer passes load` : `No clear Sentinel-2 pass here in the six months before ${S.real.date}${real.pending ? " yet" : ""}: showing the ${IMAGERY.EOXY} cloud-free Sentinel-2 mosaic (10 m)`;
+  else if (real.src === "viirs") t = `Real VIIRS at about 375 m${span(real.d0, real.d1)}`;
+  else t = "Blue Marble only (no tile here yet)";
+  const b = real.src === "aer" ? `Aerial photo · ${real.aer.split(",").pop().trim()}` : real.src === "s2" ? `Real Sentinel-2 · ${real.d1 || ""}` : real.src === "hls" ? `Real imagery · ${real.d1 || ""}${real.sharp ? " · sharpened" : ""}` : real.src === "eox" ? `Real imagery · ${IMAGERY.EOXY} mosaic` : real.src === "viirs" ? `Real imagery · VIIRS ${real.d1 || ""}` : "Real imagery loading";
+  return { t, b };
+}
+function realStatus(r, m) {
+  const el = $("rStat"), real = r && r.real; if (!real) { el.textContent = ""; return; }
+  const st = IMAGERY.stat;
+  if (st.blocked) { el.innerHTML = `<span style="color:var(--bad)">This page can't reach NASA's imagery server.</span> The claude.ai preview blocks images from other sites; real imagery works once the planner is on your GitHub Pages site, or opened from the downloaded folder through a local web server (for example <code>python -m http.server</code>). Showing the synthetic ground meanwhile.`; $("ovSim").textContent = "Synthetic: NASA imagery can't load here"; return; }
+  const future = S.aim && !S.aim.free && new Date(S.aim.tca).toISOString().slice(0, 10) > todayISO();
+  let parts, badge, pend = real.pending;
+  if (S.vcmp) { const o = optInfo(real), sa = sarInfo(r.real2); parts = [`<b>Left, optical:</b> ${o.t}`, `<b>Right, radar:</b> ${sa.t}`]; badge = `${o.b.replace(/^Real (imagery · )?/, "")}  ⇆  ${sa.b.replace(/^Real radar · /, "")}`; pend = pend || (r.real2 && r.real2.pending); }
+  else if (m === "sar") { const sa = sarInfo(real); parts = [sa.t]; badge = sa.b; }
+  else { const o = optInfo(real); parts = [o.t]; badge = o.b; }
+  if (real.detail) { parts.push("with simulated detail added below 30 m"); badge += " + simulated detail"; }
+  $("ovSim").textContent = badge;
   if (/debug/.test(location.search)) parts.push(`[debug ok ${st.ok} empty ${st.empty} fail ${st.fail} retries ${st.pcTileRetry || 0} pc ${st.pcOk}/${st.pcFail} items ${st.pcItems || 0} cmr ${st.cmrOk}/${st.cmrFail} eox ${st.eoxOk}/${st.eoxFail} pcErr ${st.pcErr || "-"} lastErr ${st.lastErr || "-"}]`);
-  el.innerHTML = `${real.pending ? `<span style="color:var(--sun)">Loading tiles (${st.loading} to go)…</span> ` : ""}${parts.join(", ")}.${future ? ` The pass is still to come, so this is the newest imagery up to today.` : ""}${st.cmrFail && !st.cmrOk ? " NASA's catalogue didn't answer, so only the last few weeks were searched." : ""}`;
+  el.innerHTML = `${pend ? `<span style="color:var(--sun)">Loading tiles (${st.loading} to go)…</span> ` : ""}${parts.join(S.vcmp ? ".<br>" : ", ")}.${future ? ` The pass is still to come, so this is the newest imagery up to today.` : ""}${st.cmrFail && !st.cmrOk ? " NASA's catalogue didn't answer, so only the last few weeks were searched." : ""}`;
+}
+// ------------------------------------------------------------------ zoom, pan and the optical/radar divider
+const ZOOMS = [100, 150, 200, 300, 400, 600, 800, 1000, 1500, 2000, 3000, 4000, 6000, 8000, 10000, 15000, 20000, 30000, 50000];
+const fmtM = m => m >= 1000 ? `${fmt(m / 1000, m < 10000 && m % 1000 ? 1 : 0)} km` : `${fmt(m)} m`;
+function setW(w) { S.vW = w; for (const x of $("vwin").children) x.setAttribute("aria-pressed", WINS[+x.dataset.i][0] === w ? "true" : "false"); }
+function zoomBy(d) { let i = 0; for (let k = 0; k < ZOOMS.length; k++) if (Math.abs(Math.log(ZOOMS[k] / S.vW)) < Math.abs(Math.log(ZOOMS[i] / S.vW))) i = k; setW(ZOOMS[clamp(i + d, 0, ZOOMS.length - 1)]); }
+function fullW() { const cw = Math.min($("sensor").width || 1000, 1400), g = curGsd(), w = g * cw; let best = ZOOMS[0]; for (const z of ZOOMS) if (z <= w * 1.001) best = z; return best; }
+function curGsd() { const g0 = vgsd(), aim = S.aim; return aim && !aim.free ? +(g0 / Math.cos(aim.offn * A.D2R) ** 1.5).toPrecision(2) : g0; }
+function buildZoomPan() {
+  const cv = $("sensor"), sw = $("swipe");
+  $("zoomc").addEventListener("click", e => { const b = e.target.closest("[data-z]"); if (!b) return; if (b.dataset.z === "full") setW(fullW()); else zoomBy(+b.dataset.z); });
+  let wheelAt = 0;
+  cv.addEventListener("wheel", e => { if (S.vlive) return; e.preventDefault(); const now = performance.now(); if (now - wheelAt < 140) return; wheelAt = now; zoomBy(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+  cv.tabIndex = 0;
+  cv.addEventListener("keydown", e => { if (e.key === "+" || e.key === "=") zoomBy(-1); else if (e.key === "-" || e.key === "_") zoomBy(1); });
+  // drag to move (when pointing at a place), two fingers to zoom
+  const pts = new Map(); let drag = null, pinch = null;
+  cv.addEventListener("pointerdown", e => { pts.set(e.pointerId, [e.clientX, e.clientY]); cv.setPointerCapture(e.pointerId);
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); drag = null; cv.style.transform = ""; }
+    else if (S.aim) drag = { x: e.clientX, y: e.clientY, dx: 0, dy: 0 }; });
+  cv.addEventListener("pointermove", e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch && pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (d / pinch > 1.3) { zoomBy(-1); pinch = d; } else if (d / pinch < 0.77) { zoomBy(1); pinch = d; } return; }
+    if (drag) { drag.dx = e.clientX - drag.x; drag.dy = e.clientY - drag.y; cv.style.transform = `translate(${drag.dx}px,${drag.dy}px)`; } });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
+    if (drag && pts.size === 0) { const mpp = S.vW / cv.clientWidth; if (Math.abs(drag.dx) + Math.abs(drag.dy) > 3) { S.pan.x -= drag.dx * mpp; S.pan.y += drag.dy * mpp; } cv.style.transform = ""; drag = null; } };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  // the divider
+  const setSplit = f => { S.split = clamp(f, 0, 1); sw.style.left = S.split * 100 + "%"; sw.setAttribute("aria-valuenow", Math.round(S.split * 100)); };
+  sw.addEventListener("pointerdown", e => { sw.setPointerCapture(e.pointerId); e.stopPropagation(); sw.dataset.d = "1"; });
+  sw.addEventListener("pointermove", e => { if (sw.dataset.d !== "1") return; const r = cv.getBoundingClientRect(); setSplit((e.clientX - r.left) / r.width); });
+  sw.addEventListener("pointerup", () => { sw.dataset.d = ""; }); sw.addEventListener("pointercancel", () => { sw.dataset.d = ""; });
+  sw.addEventListener("keydown", e => { if (e.key === "ArrowLeft") setSplit(S.split - 0.05); else if (e.key === "ArrowRight") setSplit(S.split + 0.05); });
+  setSplit(S.split);
+  // look at any spot
+  const go = () => { const ll = readLL(); if (ll) lookAt(ll[0], ll[1]); };
+  $("vLook").addEventListener("click", go);
+  for (const id of ["vLat", "vLon"]) $(id).addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+  const aimLL = () => { const ll = readLL(); if (ll) { S.vcmp = false; if (S.vlive) setLive(false); aimAt([fmtLL(ll[0], ll[1]), ll[0], ll[1]]); } };
+  $("vAimLL").addEventListener("click", aimLL);
+  $("vNext").addEventListener("click", e => { if (e.target.closest("[data-aimll]")) aimLL(); });
+  $("mini").addEventListener("click", e => { const v = $("mini")._v; if (!v) return; const r = $("mini").getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    const lo = A.wrap180(v.lo0 - v.sp / 2 + fx * v.sp), la = clamp(v.la0 + v.sp / 4 - fy * v.sp / 2, -85, 85); lookAt(la, lo); });
 }
 function viewPanel() {
   const p = S.P, g = vgsd(), m = vmode();
-  for (const b of $("vmode").children) b.setAttribute("aria-pressed", b.dataset.m === m ? "true" : "false");
+  for (const b of $("vmode").children) b.setAttribute("aria-pressed", (S.vcmp ? b.dataset.m === "cmp" : b.dataset.m === m) ? "true" : "false");
+  $("swipe").hidden = !S.vcmp || S.vlive;
   if (document.activeElement !== $("vgsd")) $("vgsd").value = gsdS.to(g);
   $("vgsdO").textContent = `${fmt(g, g < 1 ? 2 : 1)} m`;
   const mg = isImg(p) ? p.gsd : null, diff = S.vov != null && mg != null && Math.abs(S.vov - mg) > 1e-9;
   $("vgsdH").innerHTML = `Each pixel covers ${fmt(g, g < 1 ? 2 : 1)} × ${fmt(g, g < 1 ? 2 : 1)} m of ground.` + (diff ? ` Preview only: the mission asks for ${fmt(mg, mg < 1 ? 2 : 1)} m.<div class="chips" style="margin-top:6px"><button class="chip" type="button" data-a="apply">Use ${fmt(g, g < 1 ? 2 : 1)} m in the plan</button><button class="chip" type="button" data-a="back">Back to ${fmt(mg, mg < 1 ? 2 : 1)} m</button></div>` : "");
   $("see").innerHTML = SEE.map(([n, s]) => `<span class="${s >= 3 * g ? "r" : s >= g ? "d" : ""}">${n}</span>`).join("");
-  $("cloudCtl").hidden = m === "sar" || S.real.on;
+  $("cloudCtl").hidden = m === "sar" || S.real.on || S.vcmp;
   for (const b of $("vsrc").children) b.setAttribute("aria-pressed", (b.dataset.s === "real") === S.real.on ? "true" : "false");
   $("realBox").hidden = !S.real.on; $("sitesBox").hidden = !S.real.on || S.vlive; $("fly").hidden = S.real.on && !S.vlive; $("aimOff").hidden = !S.aim;
   $("rDetC").hidden = g >= 25; $("rDet").value = Math.round(S.real.detail * 100); $("rDetO").textContent = Math.round(S.real.detail * 100) + "%";
   $("ovSim").textContent = S.vlive ? "Live 3D view · NASA imagery" : S.real.on ? "Real imagery" : "Simulated scene";
-  $("rSetC").hidden = m === "sar"; $("rSarC").hidden = m !== "sar"; $("rSharpC").hidden = m === "sar" || S.real.set !== "hls";
+  $("rSetC").hidden = m === "sar" && !S.vcmp; $("rSarC").hidden = m !== "sar" && !S.vcmp; $("rSharpC").hidden = (m === "sar" && !S.vcmp) || S.real.set !== "hls";
   const ac = S.real.on && !S.vlive ? IMAGERY.aerialFor(...(S.aim ? [S.aim.lat, S.aim.lon] : [0, 0])) : null; $("rAerNote").hidden = !(ac && m !== "sar" && S.real.set === "best");
   if (ac) $("rAerNote").textContent = `Aerial photos here: ${ac.name.split(",")[0]} (${ac.credit}). Pick "Newest clear Sentinel-2" to see only satellite pixels.`;
   $("closeTxt").textContent = S.real.on ? "Real ground, seen through your sensor: the newest clear Sentinel-2 pass up to the pass date (aerial photos where a national survey publishes them), or real Sentinel-1, NISAR or ALOS-2 radar, resampled to your resolution. It scrolls as the satellite flies, or holds on a place you point at."
@@ -3257,8 +3421,8 @@ let ORB = null, ORBkey = "";
 const bearing = (a, b) => { const y = Math.sin((b.lon - a.lon) * A.D2R) * Math.cos(b.lat * A.D2R), x = Math.cos(a.lat * A.D2R) * Math.sin(b.lat * A.D2R) - Math.sin(a.lat * A.D2R) * Math.cos(b.lat * A.D2R) * Math.cos((b.lon - a.lon) * A.D2R); return (Math.atan2(y, x) * A.R2D + 360) % 360; };
 function where(s) {
   if (S.aim) {   // pointing at a place: the frame is fixed on it, along the direction of flight at closest approach
-    const a = S.aim, [lat, lon] = IMAGERY.dest(a.lat, a.lon, a.head, s), t = S.sim;
-    return { biome: GEO.biome(lat, lon), sunEl: A.sunElevation(lat, lon, t), seed: (Math.round(lat * 4) * 7919 + Math.round(lon * 4)) | 0, lat, lon, head: a.head, city: GEO.nearestCity(lat, lon), t };
+    const a = S.aim, c = S.pan.x ? IMAGERY.dest(a.lat, a.lon, a.head + 90, S.pan.x) : [a.lat, a.lon], [lat, lon] = IMAGERY.dest(c[0], c[1], a.head, s), t = S.sim;
+    return { biome: GEO.biome(lat, lon), sunEl: a.free ? 45 : A.sunElevation(lat, lon, t), seed: (Math.round(lat * 4) * 7919 + Math.round(lon * 4)) | 0, lat, lon, head: a.head, city: GEO.nearestCity(lat, lon), t };
   }
   if (ORBkey !== S.mkey) { ORB = orbit0(); ORBkey = S.mkey; }
   const v = vg(), t = v ? S.tRef + s / v * 1000 : S.sim, g = A.geo(ORB.pos(t), t), g2 = A.geo(ORB.pos(t + 2000), t + 2000);
@@ -3274,18 +3438,24 @@ function flyTo(kind, quiet) {
 const BIO = { city: "a city", farm: "farmland", forest: "forest", desert: "desert", ocean: "open ocean", ice: "ice", tundra: "tundra" };
 let lastV = 0;
 function renderView(now) {
-  const m = vmode(), g0 = vgsd(), v = vg(), aim = S.aim, g = aim ? +(g0 / Math.cos(aim.offn * A.D2R) ** 1.5).toPrecision(2) : g0, s = aim ? 0 : v ? (S.sim - S.tRef) / 1000 * v : 0;
+  const m = S.vcmp ? "optical" : vmode(), g0 = vgsd(), v = vg(), aim = S.aim, g = curGsd(), s = aim ? S.pan.y : v ? (S.sim - S.tRef) / 1000 * v : 0;
   const real = S.real.on ? { key: [S.real.set, S.real.sar, S.real.sharp, S.real.date, S.real.detail, IMAGERY.stat.blocked].join("/"), dataset: S.real.set, sar: S.real.sar, sharp: S.real.sharp, date: S.real.date, detail: S.real.detail } : null;
-  const r = PAYLOAD.render({ mode: m, gsd: g, W: S.vW, s, where, wkey: () => aim ? "aim" + aim.name + aim.tca : S.mkey, clouds: m === "sar" || real ? 0 : S.clouds / 100, real });
+  const r = PAYLOAD.render({ mode: m, gsd: g, W: S.vW, s, where, wkey: () => aim ? "aim" + aim.name + aim.tca + "|" + Math.round(S.pan.x) : S.mkey, clouds: m === "sar" || real ? 0 : S.clouds / 100, real, split: S.vcmp ? S.split : null, mode2: "sar" });
   if (!r || !r.info || now - lastV < 200) return; lastV = now;
   const i = r.info, cv = $("sensor"), pxPerM = cv.clientWidth / S.vW;
-  $("ovMode").textContent = `${m === "sar" ? "Radar" : "Camera"} · ${fmt(g, g < 1 ? 2 : 1)} m` + (aim ? ` at ${fmt(aim.offn)}° off-nadir` : "") + (r.limitedByScreen ? ` · screen shows ${fmt(r.gpx, 1)} m, narrow the window` : "");
+  $("ovMode").textContent = `${S.vcmp ? "Optical ⇆ radar" : m === "sar" ? "Radar" : "Camera"} · ${fmt(g, g < 1 ? 2 : 1)} m` + (aim && !aim.free ? ` at ${fmt(aim.offn)}° off-nadir` : "") + (r.limitedByScreen ? ` · screen shows ${fmt(r.gpx, 1)} m: zoom in for full detail` : "");
   const near = i.city.km < 400 ? ` near ${i.city.name}` : "";
-  $("ovWhere").textContent = aim ? `Pointing at ${aim.name} · pass at ${new Date(aim.tca).toISOString().slice(11, 16)} UTC, ${dayLbl(aim.tca)} · Sun ${fmt(i.sunEl)}° ${i.sunEl < 0 ? "below" : "above"} the horizon`
+  $("ovWhere").textContent = aim && aim.free ? `${aim.name} · north up · newest imagery up to ${S.real.date}${S.pan.x || S.pan.y ? ` · moved ${fmtM(Math.hypot(S.pan.x, S.pan.y))}` : ""} · drag to move`
+    : aim ? `Pointing at ${aim.name} · pass at ${new Date(aim.tca).toISOString().slice(11, 16)} UTC, ${dayLbl(aim.tca)} · Sun ${fmt(i.sunEl)}° ${i.sunEl < 0 ? "below" : "above"} the horizon`
     : `Over ${BIO[i.biome] || "land"}${near} · ${lstT(A.localSolarTime(i.lon, i.t))} local · Sun ${fmt(i.sunEl)}° ${i.sunEl < 0 ? "below" : "above"} the horizon`;
-  realStatus(r.real, m);
-  const nice = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000].find(L0 => L0 * pxPerM > cv.clientWidth * 0.14) || 10000;
+  realStatus(r, m);
+  const nice = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000].find(L0 => L0 * pxPerM > cv.clientWidth * 0.14) || 50000;
   $("sbar").style.width = nice * pxPerM + "px"; $("stxt").textContent = nice >= 1000 ? `${nice / 1000} km` : `${nice} m`;
+  const spx = S.vW / cv.clientWidth, dataRes = r.real ? (S.vcmp ? Math.min(r.real.res, r.real2 && r.real2.sar ? r.real2.sar.res : 1e9) : m === "sar" && r.real.sar ? r.real.sar.res : r.real.res) : g, fw = fullW();
+  $("ztxt").textContent = `${fmtM(S.vW)} wide · 1 screen px ≈ ${fmt(spx, spx < 1 ? 2 : spx < 10 ? 1 : 0)} m` + (spx > g * 1.05 ? ` · zoom to ${fmtM(fw)} (1:1) for every ${fmt(g, g < 1 ? 2 : 1)} m pixel` : r.real && dataRes < 1e4 && g < dataRes * 0.7 ? ` · the free data stops at ${fmt(dataRes)} m, so pixels are enlarged` : "");
+  $("zFull").classList.toggle("hot", spx > g * 1.05);
+  document.querySelector(".dir").textContent = aim && aim.free ? "↑ north" : "↑ direction of flight";
+  $("sensor").classList.toggle("pan", !!aim);
   const nt = m === "optical" && i.sunEl < -4; $("night").style.display = nt ? "grid" : "none";
   if (nt) $("night").innerHTML = `<div><b>Night side.</b> A camera sees only city lights here.<br>Switch to radar, or tap “Fly over” to jump to daylight.</div>`;
   const st = SCENE_STATE(); drawMap($("mini"), st, S.sim, st ? { lon0: st.lon, lat0: st.lat, span: 90 } : null);
@@ -3813,7 +3983,7 @@ function labRender(redraw) {
   if (cur !== "lab") return;
   for (const b of $("labNav").children) b.setAttribute("aria-pressed", b.dataset.t === S.lab.tool ? "true" : "false");
   const t = S.lab.tool, fn = { prec: labPrec, mv: labMv, att: labAtt, cov: labCov, cj: labCj, od: labOd }[t];
-  if (LT !== t || !redraw) { LT = t; fn(true); } else fn(false);
+  if (LT !== t || !redraw) { LT = t; fn(true); labGifs(t); } else fn(false);
 }
 function satChoice(id) { return `<div class="seg" id="${id}"><button type="button" data-s="design">Your design, satellite 1</button><button type="button" data-s="tle"${S.tle ? "" : " disabled"}>${S.tle ? esc(S.tle.name) + " (TLE)" : "TLE (load one in Passes)"}</button></div>`; }
 // ======================================================================== 1. precise orbit
@@ -3826,8 +3996,10 @@ function labPrec(build) {
         ${ln("Reflectivity Cr", numIn("prCr", z.cr, 0.1))}</div>
         <div class="chips" id="prF" style="margin-top:10px">${[["zonal", "J3 and J4"], ["drag", "Air drag"], ["third", "Sun and Moon"], ["srp", "Solar pressure"]].map(([k, l]) => `<button class="chip" type="button" data-k="${k}">${l}</button>`).join("")}</div>
         <p class="sm mute" style="margin:8px 0 0">Mass ${fmt(p.mass)} kg, drag area ${fmt(p.area, 2)} m², Cd ${fmt(p.cd, 1)} (from the Plan inputs). Density: SMAD table for the solar activity chosen.</p>
+        <p class="sm" id="prSwx" style="margin:8px 0 0;color:var(--mute)">Today's space weather: loading from NOAA SWPC…</p>
         <label class="tg" style="margin-top:10px"><input type="checkbox" id="prUse"${S.prec ? " checked" : ""}>Use the precise orbit for satellite 1 in 3D, Passes, the Plan line and export</label></div>
       <div id="prOut"><p class="sm mute">Working…</p></div>`;
+    swxLine($("prSwx"), act => { z.act = act; $("prAct").value = act; labPrec(false); toast(`Solar activity set to ${act}, from today's F10.7`); });
     $("prDays").addEventListener("change", e => { z.days = +e.target.value; labPrec(false); });
     $("prAct").addEventListener("change", e => { z.act = e.target.value; labPrec(false); });
     $("prCr").addEventListener("change", e => { z.cr = Math.max(0, +e.target.value || 1.3); labPrec(false); });
@@ -4172,6 +4344,163 @@ function odRun() {
       <p class="sm mute" style="margin:8px 0 0">Gauss–Newton with step halving on the 6 position and velocity components at the start time; partial derivatives by finite differences of the numerical propagation; weights 1/σ². Operational orbit determination adds drag and solar-pressure parameters, station biases and a sequential filter.</p></div>`;
 }
 
+// ------------------------------------------------------------------ satellites behind the free imagery: live from CelesTrak TLEs
+const FLEET = [
+  { k: "s2", name: "Sentinel-2", ag: "ESA, EU Copernicus", what: "Optical camera (MSI), 13 bands; colour at 10 m", opt: true, swath: 290, orbit: "786 km, Sun-synchronous, 10:30 descending",
+    rev: "5 days with two satellites", use: "Optical close-up at 10 m, and the 2025 cloud-free mosaic", ids: [[40697, "Sentinel-2A"], [42063, "Sentinel-2B"], [60989, "Sentinel-2C"]], cols: ["#7fe3d0", "#3fb8a3", "#b6f3e8"] },
+  { k: "ls", name: "Landsat 8 and 9", ag: "NASA and USGS", what: "Optical and thermal (OLI, TIRS); 30 m colour, 15 m panchromatic", opt: true, swath: 185, orbit: "705 km, Sun-synchronous, about 10:00 descending",
+    rev: "8 days with both", use: "NASA HLS at 30 m, together with Sentinel-2", ids: [[39084, "Landsat 8"], [49260, "Landsat 9"]], cols: ["#ffd27a", "#ffa94d"] },
+  { k: "s1", name: "Sentinel-1", ag: "ESA, EU Copernicus", what: "C-band radar (5.4 GHz); about 5 × 20 m in its main mode, delivered on a 10 m grid", opt: false, swath: 250, orbit: "693 km, Sun-synchronous, dawn–dusk",
+    rev: "12 days per satellite", use: "Radar close-up at 10 m (Planetary Computer) and 30 m (NASA OPERA); fills in where NISAR hasn't passed", ids: [[39634, "Sentinel-1A"], [62261, "Sentinel-1C"], [66315, "Sentinel-1D"]], cols: ["#8fb8ff", "#5c8ff0", "#c6dbff"] },
+  { k: "nisar", name: "NISAR", ag: "NASA and ISRO", what: "L-band (NASA) and S-band (ISRO) radar from a 12 m reflector, 3–10 m", opt: false, swath: 242, orbit: "747 km, Sun-synchronous, dawn–dusk",
+    rev: "12 days, on both ascending and descending passes", use: "Radar close-up: the first choice in \"Best available\"", ids: [[65053, "NISAR"]], cols: ["#ff7a5c"] },
+  { k: "alos", name: "ALOS-2 and ALOS-4", ag: "JAXA", what: "L-band radar (PALSAR-2, PALSAR-3), from 3 m to wide-area modes", opt: false, swath: 200, orbit: "628 km, Sun-synchronous, 12:00 descending",
+    rev: "14 days", use: "Radar close-up: PALSAR-2 yearly mosaic at 25 m", ids: [[39766, "ALOS-2"], [60182, "ALOS-4"]], cols: ["#e08bff", "#b866e0"] },
+  { k: "jpss", name: "NOAA-20 and NOAA-21", ag: "NOAA and NASA", what: "VIIRS imager; 375 m imagery bands, 3,000 km swath", opt: true, swath: 3040, orbit: "824 km, Sun-synchronous, 13:30 ascending",
+    rev: "Twice a day, everywhere", use: "VIIRS daily view at about 375 m", ids: [[43013, "NOAA-20"], [54234, "NOAA-21"]], cols: ["#f2f2f2", "#aeb6c2"] }];
+const TLE_SNAP = "SENTINEL-2A\n1 40697U 15028A   26352.27043992 -.00000130  00000+0 -33018-4 0  9990\n2 40697  98.5631  64.4166 0001189  88.4818 271.6501 14.30818338600055\nSENTINEL-2B\n1 42063U 17013A   26352.26346708  .00000040  00000+0  31841-4 0  9995\n2 42063  98.5684  64.4136 0001164  97.5330 262.5985 14.30815281510961\nSENTINEL-2C\n1 60989U 24157A   26352.08863384  .00000034  00000+0  29688-4 0  9992\n2 60989  98.5696  64.2405 0001263 105.3217 254.8106 14.30814993119288\nSENTINEL-1A\n1 39634U 14016A   26352.25842622  .00000395  00000+0  87074-4 0  9992\n2 39634  98.1583 356.9292 0001361  81.7394 278.3962 14.62514304676871\nSENTINEL-1C\n1 62261U 24235A   26352.24689081 -.00000123  00000+0 -16337-4 0  9990\n2 62261  98.1822 356.9213 0001192  90.2087 269.9249 14.59198853108257\nSENTINEL-1D\n1 66315U 25251A   26352.00704358 -.00000036  00000+0  19860-5 0  9999\n2 66315  98.1821 356.7380 0001267 100.2848 259.8495 14.59199837 59533\nNISAR\n1 65053U 25163A   26352.25750797  .00000101  00000+0  43619-4 0  9994\n2 65053  98.4056 177.2782 0001240  90.5189 269.6143 14.42503778 72928\nALOS-2\n1 39766U 14029A   26352.30344867  .00000851  00000+0  12087-3 0  9994\n2 39766  97.9223  86.8369 0001415  99.0128 261.1244 14.79466426678803\nALOS-4 (DAICHI-4)\n1 60182U 24123A   26352.25514344  .00000615  00000+0  89234-4 0  9996\n2 60182  97.9227  86.7898 0001401 102.5643 257.5725 14.79465452133094\nLANDSAT 8\n1 39084U 13008A   26352.26574416  .00000126  00000+0  38060-4 0  9998\n2 39084  98.2110  60.0063 0001186  94.2233 265.9101 14.57111123724701\nLANDSAT 9\n1 49260U 21088A   26352.16278399  .00000127  00000+0  38162-4 0  9996\n2 49260  98.2091  59.9063 0001150 102.5086 257.6241 14.57113011277796\nNOAA 20 (JPSS-1)\n1 43013U 17073A   26352.25051949  .00000028  00000+0  34097-4 0  9998\n2 43013  98.7393 290.0580 0001908  90.6005 269.5390 14.19555381470584\nNOAA 21 (JPSS-2)\n1 54234U 22150A   26352.28070726  .00000011  00000+0  25970-4 0  9996\n2 54234  98.7256 288.1098 0002518  48.9145 311.2249 14.19564123212665\n", TLE_SNAP_DAY = "18 Dec 2026";
+const FLEET_TLE = new Map();
+async function fleetTLE(id) {
+  if (FLEET_TLE.has(id)) return FLEET_TLE.get(id);
+  let txt = null, src = "CelesTrak";
+  try { const c = JSON.parse(localStorage.getItem("op-tle-" + id) || "null"); if (c && Date.now() - c.at < 2 * 3600e3) txt = c.txt; } catch (e) {}
+  if (!txt) try {      // CelesTrak asks for the same elements no more than once every two hours: kept in the browser that long
+    const r = await fetch(`https://celestrak.org/NORAD/elements/gp.php?CATNR=${id}&FORMAT=TLE`), t = await r.text();
+    if (r.ok && /^1 /m.test(t)) { txt = t; try { localStorage.setItem("op-tle-" + id, JSON.stringify({ at: Date.now(), txt: t })); } catch (e) {} }
+  } catch (e) {}
+  if (!txt) { const L = TLE_SNAP.split("\n"), i = L.findIndex(l => l.startsWith("1 " + String(id).padStart(5, "0"))); if (i < 1) throw new Error("no elements for " + id); txt = L.slice(i - 1, i + 2).join("\n"); src = "snapshot"; }
+  const t = parseTLE(txt); t.orb = tleOrb(t); t.src = src; FLEET_TLE.set(id, t); return t;
+}
+S.fleetOn = null;
+async function locateNow(k, follow) {
+  const m = FLEET.find(f => f.k === k); if (!m) return;
+  if (!SCENE.ok()) { toast("The 3D view needs WebGL, which isn't available here"); return; }
+  toast(`Finding ${m.name}…`);
+  let sats; try { sats = await Promise.all(m.ids.map(([id]) => fleetTLE(id))); } catch (e) { toast("Couldn't get the orbital elements"); return; }
+  S.fleetOn = k; S.fleetFollow = follow || 0;
+  SCENE.setFleet(sats.map((t, i) => ({ name: m.ids[i][1], pos: t.orb.pos, period: t.period, inc: t.inc, a: t.a, color: m.cols[i % m.cols.length], swath: m.swath })), S.fleetFollow);
+  S.sim = Date.now(); S.orate = 1; S.playing = true; $("pp").textContent = "❚❚"; $("pp").setAttribute("aria-label", "Pause");
+  for (const x of $("rates").children) x.setAttribute("aria-pressed", +x.dataset.r === 1 ? "true" : "false");
+  S.ocam = "follow"; if (cur !== "orbit") location.hash = "#orbit"; else setCam("follow");
+  fleetHud(sats);
+  const old = sats.some(t => t.src === "snapshot");
+  toast(`${m.name}: live position${sats.length > 1 ? "s" : ""}, ${old ? `from the ${TLE_SNAP_DAY} elements (CelesTrak didn't answer)` : "from today's CelesTrak elements"}`);
+}
+function fleetHud(sats) {
+  const el = $("fleetHud"); if (!el) return;
+  const m = FLEET.find(f => f.k === S.fleetOn);
+  el.innerHTML = `<h3 style="margin-top:12px">Imaging satellites, live</h3><select id="fleetSel" aria-label="Show an imaging mission live"><option value="">${m ? "Hide them" : "Choose a mission…"}</option>${FLEET.map(f => `<option value="${f.k}" ${f.k === S.fleetOn ? "selected" : ""}>${esc(f.name)}</option>`).join("")}</select>` +
+    (m ? `<div class="chips">${m.ids.map(([, n], i) => `<button class="chip" type="button" data-fol="${i}" aria-pressed="${i === S.fleetFollow}" style="border-color:${m.cols[i % m.cols.length]}">Follow ${esc(n)}</button>`).join("")}</div>
+      <p class="sm mute" style="margin:6px 0 0">${esc(m.orbit)}. Ring: its ${fmt(m.swath)} km swath.${sats && sats.some(t => t.src === "snapshot") ? ` Elements from ${TLE_SNAP_DAY}.` : ""}</p>` : `<p class="sm mute" style="margin:0">Where each mission's satellites are right now, from CelesTrak's orbital elements.</p>`);
+  $("fleetSel").addEventListener("change", e => { if (e.target.value) locateNow(e.target.value); else { S.fleetOn = null; SCENE.setFleet([]); fleetHud(); } });
+}
+function buildFleet() {
+  $("fleetList").innerHTML = FLEET.map(f => `<details class="fl"><summary><span class="dot" style="background:${f.cols[0]}"></span>${esc(f.name)}<small>${f.opt ? "optical" : "radar"} · ${esc(f.ag)}</small></summary>
+    <div class="fb"><dl><dt>Sensor</dt><dd>${esc(f.what)}</dd><dt>Orbit</dt><dd>${esc(f.orbit)}</dd><dt>Swath</dt><dd>about ${fmt(f.swath)} km</dd><dt>Revisit</dt><dd>${esc(f.rev)}</dd><dt>Satellites</dt><dd>${f.ids.map(([id, n]) => `${esc(n)} (${id})`).join(", ")}</dd><dt>In the planner</dt><dd>${esc(f.use)}</dd></dl>
+      <button class="btn" type="button" data-loc="${f.k}">Locate now</button></div></details>`).join("");
+  document.addEventListener("click", e => { const b = e.target.closest("[data-loc]"); if (b) { if (b.dataset.loc) locateNow(b.dataset.loc); else { S.fleetOn = null; SCENE.setFleet([]); fleetHud(); } return; }
+    const f = e.target.closest("[data-fol]"); if (f) { S.fleetFollow = +f.dataset.fol; SCENE.followFleet(S.fleetFollow); setCam("follow"); fleetHud(); } });
+  fleetHud();
+}
+// ------------------------------------------------------------------ look at any spot: newest optical and radar, and who flies over next
+const fmtLL = (la, lo) => `${Math.abs(la).toFixed(4)}°${la >= 0 ? "N" : "S"}, ${Math.abs(lo).toFixed(4)}°${lo >= 0 ? "E" : "W"}`;
+function readLL() {
+  let a = $("vLat").value.trim(), b = $("vLon").value.trim();
+  const both = a.match(/^\s*(-?\d+(?:\.\d+)?)\s*°?\s*([NS])?\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*°?\s*([EW])?\s*$/i);
+  if (both) { a = (both[2] && /s/i.test(both[2]) ? "-" : "") + both[1]; b = (both[4] && /w/i.test(both[4]) ? "-" : "") + both[3]; $("vLat").value = a; $("vLon").value = b; }
+  const la = parseFloat(a), lo = parseFloat(b);
+  if (!isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180) { $("vLLmsg").innerHTML = `<span style="color:var(--bad)">Enter a latitude from −90 to 90 and a longitude from −180 to 180 (south and west negative).</span>`; return null; }
+  return [la, lo];
+}
+function lookAt(lat, lon, name) {
+  S.aim = { name: name || fmtLL(lat, lon), lat, lon, offn: 0, tca: Date.now(), head: 0, free: true };
+  S.pan = { x: 0, y: 0 }; S.real.on = true; S.vcmp = true; S.real.date = todayISO(); $("rDate").value = S.real.date;
+  if (S.vW > 6000) setW(6000);
+  $("vLat").value = lat.toFixed(4); $("vLon").value = lon.toFixed(4);
+  if (S.vlive) setLive(false);
+  PAYLOAD.clear(); viewPanel();
+  $("vLLmsg").innerHTML = `Showing ${esc(fmtLL(lat, lon))}: optical on the left, radar on the right; drag the divider, drag the picture to move, scroll or +/− to zoom.`;
+  nextLooks(lat, lon);
+  if (innerWidth < 1000) document.querySelector(".sens").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+let NXT = 0;
+async function nextLooks(lat, lon) {
+  const tok = ++NXT, box = $("vNext"); box.innerHTML = `<p class="sm mute" style="margin:6px 0 0">Working out who flies over next…</p>`;
+  const t0 = Date.now(), t1 = t0 + 10 * 86400e3, rows = [];
+  const cloudP = fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&hourly=cloud_cover&forecast_days=16&timezone=UTC`).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (ORBkey !== S.mkey) { ORB = orbit0(); ORBkey = S.mkey; }
+  const p = S.P, offn = isImg(p) ? p.offn : 30, own = vmode() !== "sar";
+  try { const ps = A.passes(ORB, lat, lon, t0, t1, { mode: "img", offn }).filter(x => !own || x.sunEl >= 10);
+    rows.push({ name: "Your satellite", col: "#ff7a5c", note: own ? "daylight, camera" : "radar", opt: own, x: ps[0], own: true }); } catch (e) {}
+  for (const m of FLEET) for (const [id, nm] of m.ids) {
+    if (tok !== NXT) return;
+    try {
+      const t = await fleetTLE(id), lam = m.swath / 2 / A.RE, eta = Math.atan2(A.RE * Math.sin(lam), t.a - A.RE * Math.cos(lam)) * A.R2D;
+      const ps = A.passes(t.orb, lat, lon, t0, t1, { mode: "img", offn: eta }).filter(x => !m.opt || x.sunEl >= 10);
+      rows.push({ name: nm, col: m.cols[m.ids.findIndex(z => z[0] === id) % m.cols.length], opt: m.opt, x: ps[0], k: m.k, snap: t.src === "snapshot" });
+    } catch (e) {}
+    await new Promise(r => setTimeout(r, 0));
+  }
+  if (tok !== NXT) return;
+  const cl = await cloudP, c0 = cl && cl.hourly ? Date.parse(cl.hourly.time[0] + ":00Z") : 0;
+  const cloudAt = t => { if (!c0) return null; const i = Math.round((t - c0) / 3600e3); const v = cl.hourly.cloud_cover[i]; return v == null ? null : v; };
+  rows.sort((a, b) => (a.x ? a.x.tca : 9e15) - (b.x ? b.x.tca : 9e15));
+  const inH = t => { const h = (t - t0) / 3600e3; return h < 48 ? `${fmt(h, h < 10 ? 1 : 0)} h` : `${fmt(h / 24, 1)} days`; };
+  box.innerHTML = `<table class="nxt"><thead><tr><th>Next over the spot</th><th>When (UTC)</th><th>Off-nadir</th><th>Sky</th><th></th></tr></thead><tbody>${rows.map(r => {
+    const x = r.x, c = x && r.opt ? cloudAt(x.tca) : null;
+    return `<tr><td><span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${r.col};margin-right:5px"></span>${esc(r.name)}${r.own ? `<br><span class="mute">${esc(r.note)}</span>` : ""}</td>` +
+      (x ? `<td>${dayLbl(x.tca)} ${new Date(x.tca).toISOString().slice(11, 16)}<br><span class="mute">in ${inH(x.tca)} · ${lstT(A.localSolarTime(lon, x.tca))} local</span></td><td>${fmt(x.minOffn)}°</td>
+        <td>${r.opt ? (c == null ? `<span class="mute">beyond the forecast</span>` : `${c <= 20 ? "Clear" : c <= 60 ? "Partly cloudy" : "Cloudy"}, ${Math.round(c)}%`) : `<span class="mute">radar sees through cloud</span>`}</td>`
+        : `<td colspan="3" class="mute">not within reach in the next 10 days${r.opt ? " in daylight" : ""}</td>`) +
+      `<td>${r.own ? `<button type="button" data-aimll="1">Point</button>` : `<button type="button" data-loc="${r.k}">Locate</button>`}</td></tr>`; }).join("")}</tbody></table>
+    <p class="sm mute" style="margin:6px 0 0">When each satellite next flies close enough for the spot to be inside its swath (yours: within ${fmt(offn)}° off-nadir), using today's orbital elements from CelesTrak${rows.some(r => r.snap) ? ` (or the ${TLE_SNAP_DAY} copy where CelesTrak didn't answer)` : ""}. Sentinel, Landsat and NISAR image to fixed observation plans, so a fly-over is a chance, not a promise. Cloud: Open-Meteo forecast for that hour.</p>`;
+}
+// ------------------------------------------------------------------ space weather today (NOAA SWPC): drives air drag in the precise orbit
+let SWX = null;
+async function spaceWeather() {
+  if (SWX) return SWX;
+  try {
+    const [f, k] = await Promise.all([fetch("https://services.swpc.noaa.gov/json/f107_cm_flux.json").then(r => r.json()), fetch("https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json").then(r => r.json())]);
+    const fl = f.filter(x => x && x.flux != null).sort((a, b) => a.time_tag < b.time_tag ? 1 : -1)[0];
+    const ks = (Array.isArray(k[0]) ? k.slice(1).map(r => ({ time_tag: r[0], Kp: r[1] })) : k).filter(x => x && x.Kp != null).sort((a, b) => a.time_tag < b.time_tag ? 1 : -1)[0];
+    SWX = { f107: +fl.flux, ft: String(fl.time_tag).slice(0, 10), kp: +ks.Kp, kt: String(ks.time_tag).replace("T", " ").slice(0, 16) };
+  } catch (e) { SWX = { err: true }; }
+  return SWX;
+}
+const actOf = f => f < 100 ? "Low" : f < 200 ? "Mean" : "High";
+async function swxLine(el, onUse) {
+  const w = await spaceWeather(); if (!el.isConnected) return;
+  if (w.err) { el.textContent = "Today's space weather couldn't be loaded (NOAA SWPC)."; return; }
+  const kq = w.kp < 4 ? "quiet" : w.kp < 5 ? "unsettled" : w.kp < 7 ? "storm" : "severe storm";
+  el.innerHTML = `<b>${fmt(w.f107)}</b> sfu solar flux F10.7 (${esc(w.ft)}) · <b>Kp ${fmt(w.kp, 1)}</b>, geomagnetically ${kq} (${esc(w.kt)} UTC) · NOAA SWPC. In this model that is <b>${actOf(w.f107)}</b> solar activity.${onUse ? ` <button class="chip" type="button" id="swxUse">Use ${actOf(w.f107)}</button>` : ""}`;
+  if (onUse) $("swxUse").addEventListener("click", () => onUse(actOf(w.f107)));
+}
+// ------------------------------------------------------------------ concept animations (the slow GIFs of the Concept Sprint)
+const GIFS = {"anim31_orbit_regimes": {"t": "Orbit regimes over one day", "w": "One sidereal day in 16 s, drawn to scale. LEO laps the Earth ~15 times, MEO and Molniya twice, GEO once while staying over the red marker. The box cycles through each regime's uses and drawbacks.", "c": "A2 Orbit regimes: LEO, MEO, GEO, HEO, SSO and GTO", "p": "Part A — Basics before you start"}, "gl26_supplier": {"t": "Supplier terms: ICD, MIP, NCR and EIDP", "w": "A unit moves from specification to delivery; at the inspection point a defect raises an NCR, which loops through review and rework before the unit continues to delivery with its data package.", "c": "A5 Project phases, reviews and supplier paperwork", "p": "Part A — Basics before you start"}, "anim35_margins": {"t": "Mass growth and margins by phase", "w": "Five project phases. The basic mass grows, the growth allowance shrinks, and the margin left to the allowable is compared with the Gold Rules minimum. Phase B fails (CHECK) and is recovered by Phase C.", "c": "A6 Budgets, growth allowance and margins", "p": "Part A — Basics before you start"}, "gl27_standards": {"t": "The ECSS and NASA standards cited", "w": "Each standard lights up on the part of the spacecraft or the process it governs.", "c": "A7 Standards: which body says what", "p": "Part A — Basics before you start"}, "gl20_inhibits": {"t": "Launch inhibits, RBF plug, separation switches and passivation", "w": "On the stack every inhibit is open; at separation the switches close and the bus comes alive; at end of life the charge path is opened for good and the tank vented.", "c": "B1 Mission concept of operations: launch to disposal", "p": "Part B — Concepts behind each sheet"}, "anim01_orbit_period": {"t": "Orbit period", "w": "Left: an ellipse sweeps equal areas in equal times — fast near the Earth, slow far away. Right: two circular orbits; the lower one completes more laps, because T = 2π√(a³/μ).", "c": "B2 Orbit size, period and speed", "p": "Part B — Concepts behind each sheet"}, "anim15_apogee_perigee": {"t": "Apogee and perigee", "w": "An illustrative 500 × 6,000 km orbit: the speed bar is highest at perigee and lowest at apogee, and the eclipse lasts ~28 min with perigee in the shadow but ~48 min with apogee there.", "c": "B3 Apogee, perigee, eccentricity and vis-viva", "p": "Part B — Concepts behind each sheet"}, "anim16_beta_angle": {"t": "β angle", "w": "Seen from the Sun, the orbit opens into an ellipse as β grows; the eclipse per orbit falls from 35.8 min at β = 0 to none above β* ≈ 68° (500 km).", "c": "B4 J2 node drift, sun-synchronous orbits and the β angle", "p": "Part B — Concepts behind each sheet"}, "anim02_eclipse": {"t": "Eclipse", "w": "First: at 500 km and β = 0 the satellite spends 35.8 of 94.6 min in shadow and array output drops to zero. Second: the Sun is a disc, so the shadow has a dark core and a soft edge; array power ramps instead of stepping.", "c": "B5 Eclipse: umbra and penumbra", "p": "Part B — Concepts behind each sheet"}, "gl02_umbra_penumbra": {"t": "Umbra and penumbra", "w": "First: at 500 km and β = 0 the satellite spends 35.8 of 94.6 min in shadow and array output drops to zero. Second: the Sun is a disc, so the shadow has a dark core and a soft edge; array power ramps instead of stepping.", "c": "B5 Eclipse: umbra and penumbra", "p": "Part B — Concepts behind each sheet"}, "gl01_geo_orbit": {"t": "Geostationary orbit (GEO) and the sidereal day", "w": "Top view from the North Pole over one sidereal day: the Earth and the GEO satellite turn through the same angle, so the red ground station always sees it, while a 500 km satellite laps the Earth about 15 times.", "c": "B6 GEO and the sidereal day", "p": "Part B — Concepts behind each sheet"}, "geo2_year_seasons": {"t": "Sun declination, equinox, solstice and eclipse season", "w": "First: side view — the Sun climbs to ±23.44° above and below the equator; the GEO satellite is shadowed only near the equinoxes. Second: eclipse length per day — zero outside the two seasons, longest 69.4 min (umbra) at the equinoxes.", "c": "B7 Seasons, equinoxes and eclipse seasons for MEO and GEO", "p": "Part B — Concepts behind each sheet"}, "anim14_geo_seasons": {"t": "Eclipse seasons (high orbits)", "w": "First: side view — the Sun climbs to ±23.44° above and below the equator; the GEO satellite is shadowed only near the equinoxes. Second: eclipse length per day — zero outside the two seasons, longest 69.4 min (umbra) at the equinoxes.", "c": "B7 Seasons, equinoxes and eclipse seasons for MEO and GEO", "p": "Part B — Concepts behind each sheet"}, "anim30_elliptical_eclipse": {"t": "Elliptical-orbit eclipse and perigee drift", "w": "An illustrative 500 × 8,000 km orbit whose perigee turns ~3.1° a day: short eclipses while perigee is in the shadow, the longest (~53 min) when apogee is.", "c": "B8 Eclipses in elliptical orbits and perigee drift", "p": "Part B — Concepts behind each sheet"}, "anim21_ground_pass": {"t": "Ground-station pass", "w": "A pass over a station at 500 km: elevation rises, peaks and falls; the slant range (which sets path loss) dips; contact runs above the 10° mask — 7.4 min for an overhead pass.", "c": "B9 Coverage geometry: elevation, footprint, slant range, pass length", "p": "Part B — Concepts behind each sheet"}, "anim28_ground_track": {"t": "Station passes with the Earth turning", "w": "The ground track draws itself over a day, each orbit shifted west; station circles turn green during contact and the counters add passes, minutes and the longest gap.", "c": "B10 Station passes with the Earth turning underneath", "p": "Part B — Concepts behind each sheet"}, "anim26_comms_beam": {"t": "Payload antenna and beam", "w": "From GEO at 12 GHz with 100 W of RF: as the dish grows the beam narrows and the footprint shrinks, while gain and EIRP climb (1.6 m → 1.09°, 43.9 dBi, 62.9 dBW).", "c": "B11 Comms payload: antenna gain, beamwidth, EIRP, C/N and throughput", "p": "Part B — Concepts behind each sheet"}, "anim22_link_margin": {"t": "Link budget and margin", "w": "An X-band downlink built line by line (EIRP, path loss, G/T, data rate → Eb/N0 → margin); then the margin-vs-elevation curve drops toward the 3 dB line as the range grows.", "c": "B12 Link budget, Eb/N0, bit error rate and margin", "p": "Part B — Concepts behind each sheet"}, "anim25_data_storage": {"t": "Data storage over a day", "w": "Imaging fills the memory bar; each ground pass drains it; the peak sets the storage size.", "c": "B13 Data budget and on-board storage", "p": "Part B — Concepts behind each sheet"}, "anim03_hohmann": {"t": "Hohmann transfer", "w": "The transfer ellipse grows out of the low orbit; the burn arrows appear at perigee and apogee with their Δv.", "c": "B14 Hohmann transfer and plane changes", "p": "Part B — Concepts behind each sheet"}, "geo3_transfer": {"t": "Transfer orbit (GTO), perigee and apogee", "w": "A chemical GTO coast from perigee to GEO-height apogee across the shaded radiation belts: ~5 h per half-orbit with minutes in each belt. An electric spiral would spend weeks to months there.", "c": "B15 Transfer orbit (GTO), perigee and apogee", "p": "Part B — Concepts behind each sheet"}, "anim04_rocket_burn": {"t": "Rocket equation and burn time", "w": "Propellant drains as the burn runs; the mass ratio and Δv counters show the exponential cost.", "c": "B16 Rocket equation, propellant and burn time", "p": "Part B — Concepts behind each sheet"}, "gl18_blowdown_pump": {"t": "Pressure-fed, blowdown and pump-fed engines", "w": "First: a blowdown tank loses pressure and thrust as gas expands; a pump-fed engine draws heavy battery current. Second: the catalyst bed warms to its ready temperature before the burn starts.", "c": "B17 Propulsion hardware as an EPS load: feed systems and catalyst-bed heaters", "p": "Part B — Concepts behind each sheet"}, "gl19_catbed": {"t": "Catalyst-bed preheat (monopropellant)", "w": "First: a blowdown tank loses pressure and thrust as gas expands; a pump-fed engine draws heavy battery current. Second: the catalyst bed warms to its ready temperature before the burn starts.", "c": "B17 Propulsion hardware as an EPS load: feed systems and catalyst-bed heaters", "p": "Part B — Concepts behind each sheet"}, "anim19_drag_decay": {"t": "Drag and orbit decay", "w": "From 500 km (150 kg, 1 m², solar mean): altitude falls slowly for years, then plunges; the density panel shows roughly ×10 per 100–150 km of descent.", "c": "B18 Drag, orbit decay, lifetime and disposal rules", "p": "Part B — Concepts behind each sheet"}, "anim29_solar_cycle": {"t": "Solar cycle and orbit decay", "w": "Activity rises and falls through the cycle; decay from 500 km takes ~1.4 years if it were solar maximum all the time, ~14.7 years at solar minimum, and ~6.8 years following the real cycle.", "c": "B19 The solar cycle and orbit decay", "p": "Part B — Concepts behind each sheet"}, "anim32_dv_trade": {"t": "ΔV trade: altitude against propellant", "w": "A cursor sweeps the operating altitude; the stacked bar shows boost, drag upkeep and de-orbit; the star marks the lowest total. Example in the animation: 150 kg, 1 m², from 400 km, 5 years — lowest near 510 km (~97 m/s, solar mean).", "c": "B20 The ΔV-versus-altitude trade", "p": "Part B — Concepts behind each sheet"}, "anim18_attitude_slew": {"t": "Attitude slew and reaction wheel", "w": "The satellite slews: the wheel spins up, the body turns, the wheel spins down; momentum and torque traces follow.", "c": "B21 Attitude: disturbances, wheels, magnetorquers and slews", "p": "Part B — Concepts behind each sheet"}, "anim23_eo_camera": {"t": "Push-broom camera", "w": "500 km, 5.5 µm pixels, 5 m GSD: focal length 0.55 m, aperture ≥ 13.4 cm; the ground slides by at 7.06 km/s, so 1,412 lines/s and ~813 Mbit/s for a 60 km swath.", "c": "B22 Earth-observation payload: GSD, aperture, swath and data rate", "p": "Part B — Concepts behind each sheet"}, "anim05_power_by_mode": {"t": "Power by mode", "w": "Units switch on and off through an orbit; the average for each mode builds up bar by bar.", "c": "B23 Power budget by mode", "p": "Part B — Concepts behind each sheet"}, "anim06_energy_balance": {"t": "Energy balance over an orbit", "w": "Energy flows array → loads and array → battery in sunlight, battery → loads in eclipse; the state-of-charge trace dips and refills.", "c": "B24 Energy balance over an orbit", "p": "Part B — Concepts behind each sheet"}, "anim07_sun_angle": {"t": "Sun angle (cosine loss)", "w": "The panel swings through ±90° to the Sun: the width the Sun sees, and so the output, follow cos θ; the green point marks the design sun angle.", "c": "B25 Solar array output: sun angle, BOL and EOL", "p": "Part B — Concepts behind each sheet"}, "anim08_array_area": {"t": "Array area and cells", "w": "Cells fill a panel string by string until the area covers the EOL need.", "c": "B26 Array area, cells and strings", "p": "Part B — Concepts behind each sheet"}, "anim09_string_temperature": {"t": "String voltage vs temperature", "w": "The cell temperature follows the orbit: the I–V curve slides as it heats and cools. Hot, 18 cells' Vmp must stay above the voltage needed; cold, their Voc must stay below the switch rating.", "c": "B27 String voltage versus temperature", "p": "Part B — Concepts behind each sheet"}, "anim10_battery_pack": {"t": "Battery pack (series × parallel)", "w": "First: cells link into a series string and strings into a pack; voltage and capacity counters grow. Second: one cell fails open, current stops, the bypass closes and the string runs one cell lower.", "c": "B28 Battery pack: series × parallel, spares and cell bypass", "p": "Part B — Concepts behind each sheet"}, "gl15_cell_bypass": {"t": "Cell bypass in a battery string", "w": "First: cells link into a series string and strings into a pack; voltage and capacity counters grow. Second: one cell fails open, current stops, the bypass closes and the string runs one cell lower.", "c": "B28 Battery pack: series × parallel, spares and cell bypass", "p": "Part B — Concepts behind each sheet"}, "anim11_dod_profile": {"t": "Depth of discharge and recovery", "w": "First: state of charge orbit by orbit — shallow eclipse dips (~13% DoD) and one deep dip (~48%) during an off-Sun burn. Second: a GEO day at equinox — long sun, one deep discharge, slow recharge.", "c": "B29 Depth of discharge, recharge, and the GEO equinox day", "p": "Part B — Concepts behind each sheet"}, "geo1_day_equinox": {"t": "GEO day at equinox", "w": "First: state of charge orbit by orbit — shallow eclipse dips (~13% DoD) and one deep dip (~48%) during an off-Sun burn. Second: a GEO day at equinox — long sun, one deep discharge, slow recharge.", "c": "B29 Depth of discharge, recharge, and the GEO equinox day", "p": "Part B — Concepts behind each sheet"}, "anim12_battery_crosscheck": {"t": "Battery cross-check", "w": "The required capacity builds step by step — eclipse energy, ÷ round-trip efficiency, ÷ allowed DoD, × 1.25 margin — and is set against the installed pack.", "c": "B30 Battery cross-check", "p": "Part B — Concepts behind each sheet"}, "anim27_cycle_life": {"t": "Battery cycle life and Miner's rule", "w": "A marker slides along the cycle-life curve; then the mission's cycle count fixes the allowed DoD, and two damage bars fill over the years — every eclipse at the limit vs the orbit's real eclipses.", "c": "B31 Battery cycle life and Miner's rule", "p": "Part B — Concepts behind each sheet"}, "gl17_calendar_ageing": {"t": "Calendar ageing and storage state of charge", "w": "Two capacity curves over years: stored full vs stored at reduced charge; the GEO pattern keeps the battery low between seasons.", "c": "B32 Calendar ageing, storage charge and mission life", "p": "Part B — Concepts behind each sheet"}, "gl10_bus_types": {"t": "Regulated, unregulated and semi-regulated buses", "w": "Over one orbit the unregulated bus rises and falls with the battery while the regulated bus stays flat.", "c": "B33 Bus architecture: regulated, unregulated, semi-regulated; DET vs PPT", "p": "Part B — Concepts behind each sheet"}, "gl11_s3r": {"t": "S3R shunt regulator and the MEA", "w": "As the load changes, the MEA level moves and array sections switch between bus and shunt one by one.", "c": "B34 S3R shunt regulation and the main error amplifier (MEA)", "p": "Part B — Concepts behind each sheet"}, "gl12_bcr_bdr": {"t": "BCR, BDR, PCU and PDU", "w": "Power-flow arrows switch between the sunlight path and the eclipse path as the orbit inset moves.", "c": "B35 BCR, BDR, PCU and PDU", "p": "Part B — Concepts behind each sheet"}, "geo4_bus_current": {"t": "Bus current: 28 V vs 50 V", "w": "Load power sweeps up to 3 kW: the 28 V current line climbs almost twice as steeply as the 50 V line, and the loss bars show the (50/28)² ≈ 3.2× ratio.", "c": "B36 Bus voltage and current: 28 V versus 50 V", "p": "Part B — Concepts behind each sheet"}, "anim13_bus_stability": {"t": "Bus stability (Middlebrook)", "w": "Left: a 180 W constant-power load draws more current as the voltage falls (−V²/P ≈ −4.36 Ω at 28 V). Right: the same input filter with two source damping values — one rings down, one grows.", "c": "B37 Bus stability: Middlebrook's criterion", "p": "Part B — Concepts behind each sheet"}, "gl13_lcl": {"t": "LCL and RLCL", "w": "An overload: both devices limit the current; after the trip time the LCL stays off while the RLCL retries and recovers once the fault clears.", "c": "B38 Load protection: LCL and RLCL", "p": "Part B — Concepts behind each sheet"}, "anim33_harness_wire": {"t": "Harness wire sizing", "w": "A 3 A load on a 28 V bus while the line grows from 0.25 m to 4 m: the drop-limit curve falls, and the chosen gauge moves from heat-limited AWG 24 to drop-limited AWG 14.", "c": "B39 Harness: wire gauge from derating and voltage drop", "p": "Part B — Concepts behind each sheet"}, "anim24_launch_loads": {"t": "Launch loads and stiffness", "w": "The spacecraft is a mass on a spring; shaking near its natural frequency amplifies the response, so the frequency must stay above the launcher's minimum.", "c": "B40 Launch loads, stiffness, factors of safety and launcher capacity", "p": "Part B — Concepts behind each sheet"}, "anim17_thermal_balance": {"t": "Thermal balance", "w": "A box in orbit heats in sunlight and cools in eclipse; heat-in and heat-out arrows balance at the equilibrium temperature.", "c": "B41 Thermal balance, radiators and heaters", "p": "Part B — Concepts behind each sheet"}, "gl06_tid": {"t": "TID, rad-hard parts, lot testing and cover glass", "w": "Dose accumulates year by year; the commercial part crosses its limit, the rad-hard part does not.", "c": "B42 Total ionising dose, part tolerance and cover glass", "p": "Part B — Concepts behind each sheet"}, "gl07_sel": {"t": "SEE and single-event latch-up (SEL)", "w": "A particle strikes, the supply current jumps, the protection trips and power-cycles the chip, and it returns to normal.", "c": "B43 Single-event effects and latch-up", "p": "Part B — Concepts behind each sheet"}, "gl08_surface_charging": {"t": "Surface charging, ESD and arcs on solar arrays", "w": "Electrons charge the cover glass until it arcs; on an ungrouted high-voltage layout the arc is fed by the string; with grout the gap is closed.", "c": "B44 Surface charging, ESD and arcs on solar arrays", "p": "Part B — Concepts behind each sheet"}, "gl09_internal_charging": {"t": "Internal (deep dielectric) charging", "w": "Left: an isolated conductor charges until it discharges into a circuit. Right: with a bleed path it stays near zero.", "c": "B45 Internal (deep dielectric) charging", "p": "Part B — Concepts behind each sheet"}, "anim20_reliability": {"t": "Reliability and redundancy", "w": "First: R(t) falls with time and a spare unit holds it up longer. Second: a voter, an N+1 section and a cross-strap each lose a unit and the output carries on.", "c": "B46 Reliability and redundancy", "p": "Part B — Concepts behind each sheet"}, "gl14_redundancy": {"t": "N+1, single-fault tolerance, cross-strapping and majority voting", "w": "First: R(t) falls with time and a spare unit holds it up longer. Second: a voter, an N+1 section and a cross-strap each lose a unit and the output carries on.", "c": "B46 Reliability and redundancy", "p": "Part B — Concepts behind each sheet"}, "gl21_qual_levels": {"t": "Qualification, acceptance, protoflight and test levels", "w": "The same vibration spectrum at acceptance, qualification (+3 dB) and protoflight, and how long each is applied.", "c": "B47 Qualification, acceptance and protoflight test levels", "p": "Part B — Concepts behind each sheet"}, "gl22_models": {"t": "Model philosophy: EM, EQM, QM, FM, PFM and FlatSat", "w": "First: each model goes down the test line and collects its tests. Second: heritage and new units compared item by item; only the differences go to test.", "c": "B48 Model philosophy and qualification by similarity", "p": "Part B — Concepts behind each sheet"}, "gl23_similarity": {"t": "Qualification by similarity and delta-qualification", "w": "First: each model goes down the test line and collects its tests. Second: heritage and new units compared item by item; only the differences go to test.", "c": "B48 Model philosophy and qualification by similarity", "p": "Part B — Concepts behind each sheet"}, "gl24_mission_seq": {"t": "Mission sequence test (day-in-the-life)", "w": "A cursor runs through the first hours after separation; each event lights up, with the battery state of charge underneath.", "c": "B49 Mission sequence test (day in the life)", "p": "Part B — Concepts behind each sheet"}, "gl25_egse": {"t": "EGSE, solar array simulator and safe-to-mate", "w": "A safe-to-mate check walks pin by pin before the connector mates; then the bench drives the unit through sunlight and eclipse.", "c": "B50 EGSE, solar array simulator and safe-to-mate", "p": "Part B — Concepts behind each sheet"}, "anim34_cost_model": {"t": "Cost model by phase", "w": "First: dry mass sweeps up and the stacked bar grows; past 400 kg bus mass the model flags ‘outside the data range’. Second: total cost of N units for S = 95%, 90% and 85% against no learning.", "c": "B51 Cost estimating and the learning curve", "p": "Part B — Concepts behind each sheet"}};
+function gifCard(keys, title) {
+  const figs = keys.filter(k => GIFS[k]).map(k => { const g = GIFS[k];
+    return `<figure><img loading="lazy" src="assets/concepts/${k}.gif" alt="${esc(g.t)}, animated" onerror="this.closest('figure').hidden=true"><figcaption><b>${esc(g.t)}</b><span>${esc(g.w)}</span>${g.c ? `<em>Concept Sprint ${esc(g.c)}</em>` : ""}</figcaption></figure>`; }).join("");
+  return `<details class="pcard gifc" open><summary>${esc(title)}</summary><div class="gifs">${figs}</div></details>`;
+}
+const GIF_LAB = { prec: ["anim19_drag_decay", "anim29_solar_cycle", "anim15_apogee_perigee", "anim01_orbit_period"], mv: ["anim03_hohmann", "anim04_rocket_burn", "anim32_dv_trade", "geo3_transfer", "gl18_blowdown_pump", "gl19_catbed"],
+  att: ["anim18_attitude_slew", "anim23_eo_camera"], cov: ["anim28_ground_track", "anim21_ground_pass", "anim25_data_storage"], cj: ["anim19_drag_decay", "anim31_orbit_regimes"], od: ["anim01_orbit_period", "anim15_apogee_perigee", "anim28_ground_track"] };
+const GIF_LEARN = [
+  ["Orbits, eclipses and coverage", ["anim31_orbit_regimes", "anim01_orbit_period", "anim15_apogee_perigee", "anim16_beta_angle", "anim02_eclipse", "gl02_umbra_penumbra", "anim30_elliptical_eclipse", "gl01_geo_orbit", "geo1_day_equinox", "geo2_year_seasons", "anim14_geo_seasons", "anim21_ground_pass", "anim28_ground_track", "anim19_drag_decay", "anim29_solar_cycle"]],
+  ["Getting there and pointing", ["anim03_hohmann", "geo3_transfer", "anim04_rocket_burn", "anim32_dv_trade", "gl18_blowdown_pump", "gl19_catbed", "anim18_attitude_slew"]],
+  ["Payload, links and data", ["anim23_eo_camera", "anim26_comms_beam", "anim22_link_margin", "anim25_data_storage"]],
+  ["Power", ["anim07_sun_angle", "anim08_array_area", "anim09_string_temperature", "anim06_energy_balance", "anim05_power_by_mode", "anim11_dod_profile", "anim10_battery_pack", "anim12_battery_crosscheck", "anim27_cycle_life", "gl17_calendar_ageing", "gl15_cell_bypass", "gl10_bus_types", "gl11_s3r", "gl12_bcr_bdr", "gl13_lcl", "anim13_bus_stability", "geo4_bus_current", "anim33_harness_wire"]],
+  ["Environment, thermal and loads", ["gl06_tid", "gl07_sel", "gl08_surface_charging", "gl09_internal_charging", "anim17_thermal_balance", "anim24_launch_loads"]],
+  ["Programme, margins and testing", ["anim35_margins", "anim34_cost_model", "anim20_reliability", "gl14_redundancy", "gl27_standards", "gl26_supplier", "gl20_inhibits", "gl21_qual_levels", "gl22_models", "gl23_similarity", "gl24_mission_seq", "gl25_egse"]]];
+function labGifs(t) { if (GIF_LAB[t]) $("labMain").insertAdjacentHTML("beforeend", gifCard(GIF_LAB[t], "See it moving")); }
+function buildGifs() {
+  $("pmain").insertAdjacentHTML("beforeend", gifCard(["anim21_ground_pass", "anim28_ground_track", "anim26_comms_beam", "anim22_link_margin", "anim25_data_storage", "anim23_eo_camera"], "See it moving: passes, coverage and the downlink"));
+  $("wmain").insertAdjacentHTML("beforeend", gifCard(["anim02_eclipse", "gl02_umbra_penumbra", "anim16_beta_angle", "anim07_sun_angle", "anim30_elliptical_eclipse", "anim08_array_area", "anim09_string_temperature", "anim06_energy_balance", "anim05_power_by_mode"], "See it moving: Sun, shadow and the solar array") +
+    gifCard(["anim11_dod_profile", "anim10_battery_pack", "anim12_battery_crosscheck", "anim27_cycle_life", "gl17_calendar_ageing", "gl15_cell_bypass", "gl10_bus_types", "gl11_s3r", "gl12_bcr_bdr", "gl13_lcl", "anim13_bus_stability", "geo4_bus_current"], "See it moving: battery and power electronics"));
+  $("strip").closest(".wsec").insertAdjacentHTML("afterend", `<div class="wsec">${gifCard(["anim31_orbit_regimes", "anim01_orbit_period", "gl01_geo_orbit", "geo1_day_equinox", "geo2_year_seasons", "anim14_geo_seasons", "anim35_margins", "anim34_cost_model", "anim20_reliability", "anim24_launch_loads"], "See it moving: what sets the orbits apart")}</div>`);
+  $("lgrps").insertAdjacentHTML("afterend", `<div class="lgrp"><h2>Concept animations</h2><p class="mute" style="margin:0 0 6px">All ${Object.keys(GIFS).length} slow animations from the Concept Sprint, by topic. Each says what to watch.</p>${GIF_LEARN.map(([h, ks]) => gifCard(ks, h)).join("")}</div>`);
+}
+function buildExtras() { buildFleet(); buildGifs(); }
+
 // ------------------------------------------------------------------ routing, loop, share
 const VIEWS = ["plan", "orbit", "view", "passes", "power", "lab", "compare", "learn"];
 let cur = "plan";
@@ -4200,7 +4529,7 @@ function loop(now) {
   if ((cur === "plan" || cur === "orbit") && SCENE.ok()) {
     if (S.prec) precTick(); const st = SCENE.frame(S.sim);
     if (cur === "orbit" && now - hudAt > 200) { hudAt = now; hud(st); }
-    if (cur === "orbit" && now - gtAt > 120) { gtAt = now; drawMap($("gt"), st, S.sim, null); }
+    if (cur === "orbit" && now - gtAt > 120) { gtAt = now; if (st) st.fleet = SCENE.fleetState(); drawMap($("gt"), st, S.sim, null); }
   } else if (cur === "orbit" && now - hudAt > 200) { hudAt = now; const st = SCENE_STATE(); hud(st); drawMap($("gt"), st, S.sim, null); }
   if (cur === "view" && S.vlive) { if (S.prec) precTick(); const st = SCENE.frame(S.sim); if (now - hudAt > 250) { hudAt = now; liveHud(st); } }
   else if (cur === "view") renderView(now);
@@ -4221,7 +4550,7 @@ $("engSw").addEventListener("click", () => { S.eng = !S.eng; syncWiz(); save(); 
 $("ex").innerHTML = `<option value="">an example mission…</option>` + EXAMPLES.map((x, i) => `<option value="${i}">${esc(x[0])}</option>`).join("");
 $("ex").addEventListener("change", e => { if (e.target.value === "") return; const [, o, r] = EXAMPLES[+e.target.value]; S.P = Object.assign({}, OSM.DEFAULT, r != null ? REGIONS[r][1] : {}, o); if (r != null) S.lonT = REGIONS[r][2]; run(false); });
 // ------------------------------------------------------------------ start
-buildWiz(); buildEng(); learn(); buildOrbitUI(); buildViewUI(); buildPassUI(); buildPwUI(); buildExportUI(); buildLabUI();
+buildWiz(); buildEng(); learn(); buildOrbitUI(); buildViewUI(); buildPassUI(); buildPwUI(); buildExportUI(); buildLabUI(); buildExtras();
 PAYLOAD.init($("sensor"));
 TEX = GEO.earthTextures(2048);
 if (!SCENE.init($("stagePlan"), TEX)) ["stagePlan", "stageOrbit"].forEach(id => $(id).insertAdjacentHTML("beforeend", `<div class="no3d">The 3D view needs WebGL and the three.js library, which didn't load. Everything else works.</div>`));

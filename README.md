@@ -12,4 +12,8 @@ Live at https://orbit-planner.github.io
 - Satellite models: NASA 3D Resources.
 - SGP4: satellite.js (MIT), see LICENSE-satellite.js.md.
 
+Also in this version: zoom and pan in the sensor close-up with a live scale bar; a swipe divider between optical and radar of the same ground; "Look at any spot" (newest free optical and radar for any latitude and longitude, the next fly-overs of the imaging satellites and the cloud forecast); "Locate now" for Sentinel-2, Landsat 8/9, Sentinel-1, NISAR, ALOS-2/4 and NOAA-20/21 (live from CelesTrak elements); today's space weather from NOAA SWPC in the Lab; and the 62 concept animations of the Concept Sprint in the Passes, Power, Lab, Compare and Learn tabs (`assets/concepts`).
+
+- Orbital elements: CelesTrak. Space weather: NOAA SWPC. Cloud forecasts: Open-Meteo.com (CC BY 4.0).
+
 Results are first-pass estimates for concept studies, not validated mission analysis.
