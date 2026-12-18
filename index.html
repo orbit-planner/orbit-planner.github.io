@@ -3451,9 +3451,9 @@ function renderView(now) {
   realStatus(r, m);
   const nice = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000].find(L0 => L0 * pxPerM > cv.clientWidth * 0.14) || 50000;
   $("sbar").style.width = nice * pxPerM + "px"; $("stxt").textContent = nice >= 1000 ? `${nice / 1000} km` : `${nice} m`;
-  const spx = S.vW / cv.clientWidth, dataRes = r.real ? (S.vcmp ? Math.min(r.real.res, r.real2 && r.real2.sar ? r.real2.sar.res : 1e9) : m === "sar" && r.real.sar ? r.real.sar.res : r.real.res) : g, fw = fullW();
-  $("ztxt").textContent = `${fmtM(S.vW)} wide · 1 screen px ≈ ${fmt(spx, spx < 1 ? 2 : spx < 10 ? 1 : 0)} m` + (spx > g * 1.05 ? ` · zoom to ${fmtM(fw)} (1:1) for every ${fmt(g, g < 1 ? 2 : 1)} m pixel` : r.real && dataRes < 1e4 && g < dataRes * 0.7 ? ` · the free data stops at ${fmt(dataRes)} m, so pixels are enlarged` : "");
-  $("zFull").classList.toggle("hot", spx > g * 1.05);
+  const spx = S.vW / Math.min(cv.width || cv.clientWidth, 1400), dataRes = r.real ? (S.vcmp ? Math.min(r.real.res, r.real2 && r.real2.sar ? r.real2.sar.res : 1e9) : m === "sar" && r.real.sar ? r.real.sar.res : r.real.res) : g, fw = fullW();
+  $("ztxt").textContent = `${fmtM(S.vW)} wide · 1 picture px ≈ ${fmt(spx, spx < 1 ? 2 : spx < 10 ? 1 : 0)} m` + (spx > g * 1.05 && fw < S.vW ? ` · zoom to ${fmtM(fw)} (1:1) for every ${fmt(g, g < 1 ? 2 : 1)} m pixel` : r.real && dataRes < 1e4 && g < dataRes * 0.7 ? ` · the free data stops at ${fmt(dataRes)} m, so pixels are enlarged` : "");
+  $("zFull").classList.toggle("hot", spx > g * 1.05 && fw < S.vW);
   document.querySelector(".dir").textContent = aim && aim.free ? "↑ north" : "↑ direction of flight";
   $("sensor").classList.toggle("pan", !!aim);
   const nt = m === "optical" && i.sunEl < -4; $("night").style.display = nt ? "grid" : "none";
