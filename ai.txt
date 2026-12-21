@@ -1,0 +1,3 @@
+# Orbit Planner: no AI training, scraping or summarising of anything on this site.
+User-Agent: *
+Disallow: /
